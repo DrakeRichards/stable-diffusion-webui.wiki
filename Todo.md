@@ -1,21 +1,41 @@
 # Merge repos
 
-- Reorg Wiki & Docs
 - Move sd-extensions/scripts/save-steps-animation script to automatic/extensions-builtin
 - Move sd-extensions/api to automatic/cli
 - [https://github.com/vladmandic/automatic]
 - [https://github.com/vladmandic/sd-extensions]
 - [https://github.com/vladmandic/generative-art]
 
+# Investigating
+
+Things I'm actively investigating...
+
+## Embeddings
+
+Need to study more to determine best out-of-the-box settings:
+- Experiment with multiple init words: same as number of vectors
+  - --init person,woman,girl,model
+- Impact of Codeformer
+- Impact of Hires fix:
+  - e.g 25 steps and denoising strength 0.25-0.7
+- Possible use of Gradient accumulation
+  - num-images / batch-size
+- Different learning-rates
+  - monitor convergence in chart train.png
+
 # Ideas
 
 Things I'm looking into...
 
-## Automatic
+# Automatic
 
-Tech that can be integrated as part of the core workflow
+Stuff to be fixed...
 
+- Model switch memory leak
 - Torch 2.0 model compile
+
+Tech that can be integrated as part of the core workflow...
+
 - Custom watermark
 - [Embedding mixing](https://github.com/tkalayci71/embedding-inspector)
 - [DAAM](https://github.com/kousw/stable-diffusion-webui-daam)
@@ -32,9 +52,9 @@ Tech that can be integrated as part of the core workflow
   - <https://github.com/AUTOMATIC1111/stable-diffusion-webui/discussions/2670#discussioncomment-4372336>
   - <https://github.com/AUTOMATIC1111/stable-diffusion-webui/discussions/2670#discussioncomment-4582025>
 
-## External
+# External
 
-Ideas that can be value-added to core tech
+Ideas that can be value-added to core tech...
 
 - Prevalent colors to interrogate
 - Auto-Sort inputs by face recognition
