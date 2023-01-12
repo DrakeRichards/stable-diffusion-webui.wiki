@@ -15,6 +15,7 @@ Things I'm looking into...
 
 Tech that can be integrated as part of the core workflow
 
+- Torch 2.0 model compile
 - Custom watermark
 - [Embedding mixing](https://github.com/tkalayci71/embedding-inspector)
 - [DAAM](https://github.com/kousw/stable-diffusion-webui-daam)
