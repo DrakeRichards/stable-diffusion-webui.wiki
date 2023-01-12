@@ -1,1 +1,1 @@
-Welcome to the automatic wiki!
+- [ReadMe](../README.md)
