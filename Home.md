@@ -1,1 +1,1 @@
-- [ReadMe](https://github.com/vladmandic/automatic)
+- [ReadMe](https://github.com/vladmandic/automatic#readme)
