@@ -23,10 +23,14 @@ Tech that can be integrated as part of the core workflow
 - [Weighted merges](https://github.com/bbc-mc/sdweb-merge-block-weighted-gui/tree/master)
 - [Prune models](https://github.com/Akegarasu/sd-webui-model-converter)
 - [Use scripts from API](https://github.com/AUTOMATIC1111/stable-diffusion-webui/pull/6469)
+- [Aesthetic Gradients](https://github.com/AUTOMATIC1111/stable-diffusion-webui-aesthetic-gradients)
 - [Latent blending](https://github.com/lunarring/latentblending/)
 - [LORA](https://github.com/cloneofsimo/lora)
   - <https://github.com/kohya-ss/sd-webui-additional-networks>
   - <https://github.com/kohya-ss/sd-scripts>
+- [Hypernetworks](https://civitai.com/models/4086/luisap-tutorial-hypernetwork-monkeypatch-method)
+  - <https://github.com/AUTOMATIC1111/stable-diffusion-webui/discussions/2670#discussioncomment-4372336>
+  - <https://github.com/AUTOMATIC1111/stable-diffusion-webui/discussions/2670#discussioncomment-4582025>
 
 ## External
 
@@ -35,4 +39,5 @@ Ideas that can be value-added to core tech
 - Prevalent colors to interrogate
 - Auto-Sort inputs by face recognition
 - Auto-filter training inputs based 
-- Auto-filter training inputs based on blur: <https://pyimagesearch.com/2020/06/15/opencv-fast-fourier-transform-fft-for-blur-detection-in-images-and-video-streams/>
+- Auto-filter training inputs based on blur  
+  <https://pyimagesearch.com/2020/06/15/opencv-fast-fourier-transform-fft-for-blur-detection-in-images-and-video-streams/>
