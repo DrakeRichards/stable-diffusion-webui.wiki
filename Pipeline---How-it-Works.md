@@ -1,5 +1,13 @@
 ## Stable Diffusion Pipeline
 
+This is probably the best end-to-end semi-technical article:  
+<https://stable-diffusion-art.com/how-stable-diffusion-work/>
+
+And a detailed look at diffusion process:
+<https://towardsdatascience.com/understanding-diffusion-probabilistic-models-dpms-1940329d6048>
+
+But this is a short look at the pipeline:
+
 1. Encoder / Conditioning
    Text (via tokenizer) or image (via vision model) to semantic map  
    (e.g CLiP text encoder)  
