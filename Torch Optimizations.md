@@ -11,7 +11,13 @@ Install latest version of **cuDNN** compatible with chosen CUDA version
 
 ## PyTorch
 
-I'm currently using **PyTorch 2.0-nightly** compiled with **CUDA 11.8** and with **Triton** for script optimizations:
+Stable: **PyTorch 1.3.1** compiled with **CUDA 11.8**:
+
+> pip3 install torch torchvision torchaudio torchtriton --extra-index-url https://download.pytorch.org/whl/nightly/cu118 --force  
+> pip show torch  
+> 1.13.1
+
+Experimental: **PyTorch 2.0-nightly** compiled with **CUDA 11.8** and with **Triton** for script optimizations:
 
 > pip3 install --pre torch torchvision torchaudio torchtriton --extra-index-url https://download.pytorch.org/whl/nightly/cu118 --force  
 > pip show torch  
@@ -33,7 +39,9 @@ This will compile `xformers` for your system which is preferred over using pre-b
 
 ## Accelerate
 
-Recommended to run in **FP16** mode with **Dynamo** accelerators
+Recommended to run in **FP16** mode with **Dynamo** accelerators  
+But...**Dynamo** is only supported with **Torch 2.0**!
+Otherwise, run without **Dynamo**
 
 > accelerate config
 
