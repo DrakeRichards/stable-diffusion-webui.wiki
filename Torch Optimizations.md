@@ -31,7 +31,7 @@ Experimental: **PyTorch 2.0-nightly** compiled with **CUDA 11.8** and with **Tri
 
 Highly recommended for significant performance boost
 
-> pip install ninja  
+> pip install ninja setuptools  
 > pip install -v -U git+https://github.com/facebookresearch/xformers.git@main#egg=xformers  
 > python -m xformers.info
 
