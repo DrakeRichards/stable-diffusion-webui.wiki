@@ -239,3 +239,9 @@ CompVis/RunwayML/StabilityAI
 **X/Y plot**  
   &rarr; Prompt S/R | vlado, lee, marcel, beautiful girl, leila, abby (for SD2x embeddings were replaced with: man, beautiful girl, tiger)  
   &rarr; Prompt S/R | city, forest, beach  
+
+
+> mix-gtm-ultimateblend-v1.safetensors
+> hentaimodel-grapefruit.v23.safetensors
+> mix-hassanblend-v15.ckpt
+> mix-ayonmix-v2.safetensors
