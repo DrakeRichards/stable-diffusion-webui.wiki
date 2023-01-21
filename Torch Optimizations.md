@@ -9,11 +9,17 @@ Install latest version of **cuDNN** compatible with chosen CUDA version
 
 - <https://developer.nvidia.com/rdp/cudnn-download>
 
+Currently best options are **CUDA 11.8** with **cuDNN 8.**7
+
 ## PyTorch
+
+*Note*: Uninstall torch and triton before attempting any new installs
+
+> pip uninstall torch triton
 
 Stable: **PyTorch 1.3.1** compiled with **CUDA 11.8**:
 
-> pip3 install torch torchvision torchaudio torchtriton --extra-index-url https://download.pytorch.org/whl/nightly/cu118 --force  
+> pip3 install torch triton torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/nightly/cu118 --force  
 > pip show torch  
 > 1.13.1
 
@@ -23,19 +29,41 @@ Experimental: **PyTorch 2.0-nightly** compiled with **CUDA 11.8** and with **Tri
 > pip show torch  
 > 2.0.0.dev20230113+cu118  
 
-*Note*: if you have default **OpenAI** version of `triton`, uninstall it before installing `torch`
+*Note*
+- Torch 2.0 comes with its own Triton package `torchtriton` while Torch 1.3 requires separate `triton` package  
+- If you have default **OpenAI** version of `triton`, uninstall it before installing `torch` **2.0**  
 
-> pip uninstall triton
+### Monkey-patching
+
+Torch comes with its own version of `cuDNN` which is great for simplicity,  
+but not so great if your performance is 50% of what's expected
+
+> ~/.local/lib/python3.10/site-packages/torch
+> rm libcudnn*
+> export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/cuda/lib64
 
 ## Xformers
 
-Highly recommended for significant performance boost
+Highly recommended for significant performance boost  
+
+Set your environment so `xformers` can be optimized for *your* GPU
+
+> python -c 'import torch; print(torch.cuda.get_device_capability())'
+> (8, 6)
+> export TORCH_CUDA_ARCH_LIST="8.6"
+
+Rebuild `xformers`
 
 > pip install ninja setuptools  
 > pip install -v -U git+https://github.com/facebookresearch/xformers.git@main#egg=xformers  
-> python -m xformers.info
 
 This will compile `xformers` for your system which is preferred over using pre-built wheel
+
+Check functionality using:
+
+> python -m xformers.info
+
+Make sure that all fields marked with `memory_efficient` are set to `available`  
 
 ## Accelerate
 
@@ -53,3 +81,5 @@ Otherwise, run without **Dynamo**
   - Do you want to use DeepSpeed? [yes/NO]: no
   - What GPU(s) (by id) should be used for training on this machine as a comma-seperated list? [all]: all
   - Do you wish to use FP16 or BF16 (mixed precision)? fp16
+
+> accelerate test
