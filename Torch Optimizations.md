@@ -42,6 +42,10 @@ but not so great if your performance is 50% of what's expected
 > rm libcudnn*
 > export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/cuda/lib64
 
+### From Source
+
+<https://github.com/pytorch/pytorch#from-source>
+
 ## Xformers
 
 Highly recommended for significant performance boost  
@@ -83,3 +87,27 @@ Otherwise, run without **Dynamo**
   - Do you wish to use FP16 or BF16 (mixed precision)? fp16
 
 > accelerate test
+
+## Python
+
+You can install `python` itself from sources
+
+Download from <https://www.python.org/downloads/source/>
+
+Configure:
+> export CFLAGS="-march=native -O3 -pipe -Wno-unused-value -Wno-empty-body -DNDEBUG"  
+> ./configure --prefix /usr --enable-optimizations --with-lto --enable-loadable-sqlite-extensions  
+> time make -j16  
+
+Check: 
+> python -c 'import sysconfig; print(sysconfig.get_config_var("PY_CFLAGS"))'
+
+Do side-by-side install:
+> sudo make altinstall  
+> sudo update-alternatives --install /usr/bin/python3 python3 /usr/local/bin/python3.11 100
+
+Switch to new `python` for the session only:
+
+> PYTHON="/bin/python3.11"
+> $PYTHON -m pip install --pre torch torchaudio torchtriton --extra-index-url https://download.pytorch.org/whl/nightly/cu118 --force
+> ./automatic install
