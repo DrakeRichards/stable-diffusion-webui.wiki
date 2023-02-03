@@ -29,7 +29,7 @@
 - fine-tuning specific model matrices with textual inversion  
   similar speed and memory requirements to embedding training and supposedly gives better results in less steps
 - size ~50mb
-- origin: independent work
+- origin: cmu
 - vertict: possibly promising, requires further investigation, surprisingly low chatter on this topic
 
 ### hypernetwork
