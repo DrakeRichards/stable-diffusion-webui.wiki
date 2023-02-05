@@ -23,7 +23,7 @@
   result is basic transfer of style from learned image to generated image  
 - size is same as embedding
 - origin: independent work
-- verdict: can be used to achieve general look&feel to fit desired photo-shoot style, but not for specific concepts
+- verdict: inconsistent results with minimal value
 
 ### custom diffusion
 - fine-tuning specific model matrices with textual inversion  
@@ -51,6 +51,12 @@
 - size is same as textual inversion
 - origin: google
 - verdic: prohibitive due to requirement of specialy fine-tuned model as a starting point
+
+### dream artist
+- variation on ti training where both positive and negative embeddings are created
+- size is same as textual inversion
+- origin: independent work
+- verdict: skip for now as solution does not appear to be sufficiently maintained
 
 ### dreambooth
 - similar to model fine-tuning except it adds information on top of model instead of forgetting/overwriting existing concepts  
