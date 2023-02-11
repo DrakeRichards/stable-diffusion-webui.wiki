@@ -25,7 +25,7 @@ Stable: **PyTorch 1.3.1** compiled with **CUDA 11.8**:
 
 Experimental: **PyTorch 2.0-nightly** compiled with **CUDA 11.8** and with **Triton** for script optimizations:
 
-> pip3 install --pre torch torchvision torchaudio torchtriton --extra-index-url https://download.pytorch.org/whl/nightly/cu118 --force  
+> pip3 install --pre torch triton torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/nightly/cu118 --force  
 > pip show torch  
 > 2.0.0.dev20230113+cu118  
 
@@ -38,8 +38,7 @@ Experimental: **PyTorch 2.0-nightly** compiled with **CUDA 11.8** and with **Tri
 Torch comes with its own version of `cuDNN` which is great for simplicity,  
 but not so great if your performance is 50% of what's expected
 
-> ~/.local/lib/python3.10/site-packages/torch
-> rm libcudnn*
+> rm ~/.local/lib/python3.10/site-packages/torch/lib/libcudnn*
 > export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/cuda/lib64
 
 ### From Source
