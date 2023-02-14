@@ -47,11 +47,16 @@ For example,
 - run `train-lora.py --notrain` and it will run only processing steps
 - run `train-lora.py --noprocess` and it will run only training steps
 
-Pre-processing is a highly complex and customizable process performed by `cli/modules/process.py` and includes number of optional operations [(details)](Process.md)
+### Preprocessing
 
-Note that *pre-processing* requires WebUI Server to be running, as it uses existing models captioning, face restoration, etc.  
-However, that can cause memory issues as LoRA *training* is memory intensive  
-- run `train-lora.py --shutdown` and it will auto-shutdown WebUI server after processing and before training
+- Pre-processing is a highly complex and customizable process performed by `cli/modules/process.py` and includes number of optional operations [(details)](Process.md)
+- Pre-processing output is a self-contained folder in `/tmp/<lora-name>` which can be reused for multiple training runs
+- Pre-processing creates JSON metadata file that is used by training script in `/tmp/<lora-name>/<lora-name>.json`
+- Note that pre-processing requires WebUI Server to be running, as it uses existing models captioning, face restoration, etc.  
+  However, that can cause memory issues as LoRA *training* is memory intensive  
+  - run `train-lora.py --shutdown` and it will auto-shutdown WebUI server after processing and before training
+
+### Configuration
 
 There are large number of additional tunable parameters (although much less than underlying solution as many values are predetermined based on best practices), but minimum that should be provided is:
 
@@ -68,6 +73,6 @@ Additionally, depending on your training dataset, you may want to adjust:
 - `--dim DIM`: network dimension which is actual size of created LoRA  
   this determines its capacity to learn and should be proportional to size and complexity of training dataset  
   
-Example:
+### Example
 
 > train-lora.py --model /models/stable-diffusion/sd-v15-runwayml.ckpt --dir /models/lora --tag sara --output lora-sara --input sara-images/ --dim 192 --steps 20000
