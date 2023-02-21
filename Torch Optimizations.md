@@ -1,7 +1,7 @@
 ## CUDA
 
 Install latest version of **CUDA** that matches major version of your **PyTorch**  
-For example, CUDA 11.8 can be used with PyTorch compiled for CUDA 11.7, but CUDA 12.0 cannot
+For example, CUDA 11.8 can be used with PyTorch compiled for CUDA 11.7, but CUDA 12.0 *cannot*
 
 - <https://developer.nvidia.com/cuda-downloads>
 
@@ -9,41 +9,46 @@ Install latest version of **cuDNN** compatible with chosen CUDA version
 
 - <https://developer.nvidia.com/rdp/cudnn-download>
 
-Currently best options are **CUDA 11.8** with **cuDNN 8.**7
+Currently best options are **CUDA 11.8** with **cuDNN 8.7**  
+Note that **CUDA 12** is not yet supported by PyTorch  
 
 ## PyTorch
 
-*Note*: Uninstall torch and triton before attempting any new installs
+*Note*: Uninstall `torch` and `triton` before attempting any new installs
 
 > pip uninstall torch triton
 
-Stable: **PyTorch 1.3.1** compiled with **CUDA 11.8**:
+### Stable
+
+**PyTorch 1.3.1** compiled with **CUDA 11.8**:
 
 > pip3 install torch triton torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/nightly/cu118 --force  
 > pip show torch  
 > 1.13.1
 
-Experimental: **PyTorch 2.0-nightly** compiled with **CUDA 11.8** and with **Triton** for script optimizations:
+### Nighly
+
+**PyTorch 2.0-nightly** compiled with **CUDA 11.8**:
 
 > pip3 install --pre torch triton torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/nightly/cu118 --force  
 > pip show torch  
 > 2.0.0.dev20230113+cu118  
 
-*Note*
-- Torch 2.0 comes with its own Triton package `torchtriton` while Torch 1.3 requires separate `triton` package  
-- If you have default **OpenAI** version of `triton`, uninstall it before installing `torch` **2.0**  
+### From source
+
+Read <https://github.com/pytorch/pytorch#from-source>  
+Note: **PyTorch** heavily relies on **Anaconda** for its build process
 
 ### Monkey-patching
 
 Torch comes with its own version of `cuDNN` which is great for simplicity,  
-but not so great if your performance is 50% of what's expected
+but not so great if your performance is 50% of what's expected  
+
+First make sure that your `cuDNN` is installed correctly and in `ldconfig` can find it  
+Then, remove `cuDNN` from `torch` package:
 
 > rm ~/.local/lib/python3.10/site-packages/torch/lib/libcudnn*
 > export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/cuda/lib64
-
-### From Source
-
-<https://github.com/pytorch/pytorch#from-source>
 
 ## Xformers
 
@@ -74,18 +79,29 @@ Recommended to run in **FP16** mode with **Dynamo** accelerators
 But...**Dynamo** is only supported with **Torch 2.0**!
 Otherwise, run without **Dynamo**
 
+> pip install accelerate
 > accelerate config
 
-  - In which compute environment are you running? This machine
-  - Which type of machine are you using? No distributed training
-  - Do you want to run your training on CPU only (even if a GPU is available)? [yes/NO]: no
-  - Do you wish to optimize your script with torch dynamo?[yes/NO]: yes
-  - Which dynamo backend would you like to use? inductor
-  - Do you want to use DeepSpeed? [yes/NO]: no
-  - What GPU(s) (by id) should be used for training on this machine as a comma-seperated list? [all]: all
-  - Do you wish to use FP16 or BF16 (mixed precision)? fp16
+    In which compute environment are you running? This machine
+    Which type of machine are you using? No distributed training
+    Do you want to run your training on CPU only (even if a GPU is available)? [yes/NO]: no
+    Do you wish to optimize your script with torch dynamo?[yes/NO]: yes
+    Which dynamo backend would you like to use? inductor
+    Do you want to use DeepSpeed? [yes/NO]: no
+    What GPU(s) (by id) should be used for training on this machine as a comma-seperated list? [all]: all
+    Do you wish to use FP16 or BF16 (mixed precision)? fp16
 
 > accelerate test
+
+## Triton
+
+PyTorch 2.0 comes with its own Triton package `torchtriton` while Torch 1.3 requires separate `triton` package  
+If you have default **OpenAI** version of `triton`, uninstall it before installing `torch` **2.0**  
+Alternatively, but **OpenAI** version of `triton` from sources  
+
+Default version of `triton` package is good-enough for a fully functional system  
+unless you want to further experiment with torch `dynamo` just-in-time compiler,  
+in which case you may need to build & install <https://github.com/openai/triton> package from source
 
 ## Python
 
@@ -96,17 +112,21 @@ Download from <https://www.python.org/downloads/source/>
 Configure:
 > export CFLAGS="-march=native -O3 -pipe -Wno-unused-value -Wno-empty-body -DNDEBUG"  
 > ./configure --prefix /usr --enable-optimizations --with-lto --enable-loadable-sqlite-extensions  
-> time make -j16  
+> time make -j32  
 
 Check: 
-> python -c 'import sysconfig; print(sysconfig.get_config_var("PY_CFLAGS"))'
+> ./python --version  
+> ./python -c 'import sysconfig; print(sysconfig.get_config_var("PY_CFLAGS"))'  
 
 Do side-by-side install:
 > sudo make altinstall  
-> sudo update-alternatives --install /usr/bin/python3 python3 /usr/local/bin/python3.11 100
+> sudo update-alternatives --install /bin/python3 python3 /bin/python3.11 100  
+> sudo update-alternatives --list python3  
+> sudo update-alternatives --config python3  
 
 Switch to new `python` for the session only:
 
-> PYTHON="/bin/python3.11"
-> $PYTHON -m pip install --pre torch torchaudio torchtriton --extra-index-url https://download.pytorch.org/whl/nightly/cu118 --force
-> ./automatic install
+> export PYTHON="/bin/python"  
+> python -m pip install --upgrade pip  
+> python -m pip install --pre torch triton torchaudio --extra-index-url https://download.pytorch.org/whl/nightly/cu118 --force  
+> python -c 'import torch; print(torch.__path__, torch.__version__)'  
