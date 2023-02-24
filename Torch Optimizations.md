@@ -16,13 +16,13 @@ Note that **CUDA 12** is not yet supported by PyTorch
 
 *Note*: Uninstall `torch` and `triton` before attempting any new installs
 
-> pip uninstall torch triton
+> pip uninstall torch torchvision torchaudio triton -y
 
 ### Stable
 
-**PyTorch 1.3.1** compiled with **CUDA 11.8**:
+**PyTorch 1.3.1** compiled with **CUDA 11.7**:
 
-> pip3 install torch triton torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/nightly/cu118 --force  
+> pip install torch torchaudio torchvision triton --force
 > pip show torch  
 > 1.13.1
 
@@ -30,7 +30,7 @@ Note that **CUDA 12** is not yet supported by PyTorch
 
 **PyTorch 2.0-nightly** compiled with **CUDA 11.8**:
 
-> pip3 install --pre torch triton torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/nightly/cu118 --force  
+> pip install --pre torch triton torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/nightly/cu118 --force  
 > pip show torch  
 > 2.0.0.dev20230113+cu118  
 
@@ -122,12 +122,11 @@ Do side-by-side install:
 > sudo make altinstall  
 > sudo update-alternatives --install /bin/python3 python3 /bin/python3.11 100  
 > sudo update-alternatives --list python3  
+
+Switch to new `python`:
+
 > sudo update-alternatives --config python3  
-
-Switch to new `python` for the session only:
-
-> export PYTHON="/bin/python"  
 > python -m pip install --upgrade pip  
-> python -m pip uninstall torch triton torchaudio
-> python -m pip install --pre torch triton torchaudio --extra-index-url https://download.pytorch.org/whl/nightly/cu118 --force  
+> python -m pip uninstall torch torchaudio triton pytorch_triton -y
+> python -m pip install --pre torch triton torchaudio torchvision --extra-index-url https://download.pytorch.org/whl/nightly/cu118 --force  
 > python -c 'import torch; print(torch.__path__, torch.__version__)'  
