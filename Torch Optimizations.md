@@ -128,5 +128,6 @@ Switch to new `python` for the session only:
 
 > export PYTHON="/bin/python"  
 > python -m pip install --upgrade pip  
+> python -m pip uninstall torch triton torchaudio
 > python -m pip install --pre torch triton torchaudio --extra-index-url https://download.pytorch.org/whl/nightly/cu118 --force  
 > python -c 'import torch; print(torch.__path__, torch.__version__)'  
