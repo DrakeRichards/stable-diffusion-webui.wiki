@@ -22,7 +22,7 @@ Note that **CUDA 12** is not yet supported by PyTorch
 
 **PyTorch 1.3.1** compiled with **CUDA 11.7**:
 
-> pip install torch torchaudio torchvision triton --force
+> pip install torch torchaudio torchvision triton --force --extra-index-url https://download.pytorch.org/whl/cu118
 > pip show torch  
 > 1.13.1
 
@@ -62,7 +62,8 @@ Set your environment so `xformers` can be optimized for *your* GPU
 
 Rebuild `xformers`
 
-> pip install ninja setuptools  
+> sudo apt install pybind11-dev
+> pip install ninja setuptools pybind11 
 > pip install -v -U git+https://github.com/facebookresearch/xformers.git@main#egg=xformers  
 
 This will compile `xformers` for your system which is preferred over using pre-built wheel
