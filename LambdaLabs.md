@@ -8,17 +8,17 @@
 - Will need min 4 instances: dev, test, train, generate  
 
 ### A10: $432/mo
-  Intel Xeon Platinum 8358 30 vCPUs @ 2.60GHz / 200GB RAM / 1.4TB SSD
+  Intel Xeon Platinum 8358 30 vCPUs @ 2.60GHz / 200GB RAM / 1.4TB SSD  
   nVidia A10 / 24GB VRAM  
-  Performance: 18.72 it/s
+  Performance: 18.72 it/s  
 ### RTX6000: $360/mo  
-  14 vCPUs / 46 GB RAM / 512 GB SSD
-  RTX 6000 / 24 GB VRAM
-  Out of capacity 
+  14 vCPUs / 46 GB RAM / 512 GB SSD  
+  nVidia RTX 6000 / 24 GB VRAM  
+  Out of capacity  
 ### A100: $792/mo
-  30 vCPUs / 200 GB RAM / 512 GB SSD
-  A100 / 40 GB VRAM
-  Not tested
+  30 vCPUs / 200 GB RAM / 512 GB SSD  
+  nVidia A100 / 40 GB VRAM  
+  Not tested  
 
 ## Install
 
