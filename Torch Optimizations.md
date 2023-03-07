@@ -28,11 +28,11 @@ Note that **CUDA 12** is not yet supported by PyTorch
 
 ### Nighly
 
-**PyTorch 2.0-nightly** compiled with **CUDA 11.8**:
+**PyTorch 2.1-nightly** compiled with **CUDA 11.8**:
 
-> pip install --pre torch triton torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/nightly/cu118 --force  
+> pip install --pre torch triton torchvision torchaudio --force --extra-index-url https://download.pytorch.org/whl/nightly/cu118  
 > pip show torch  
-> 2.0.0.dev20230113+cu118  
+> 2.1.0.dev20230305+cu118
 
 ### From source
 
@@ -48,11 +48,27 @@ First make sure that your `cuDNN` is installed correctly and in `ldconfig` can f
 Then, remove `cuDNN` from `torch` package:
 
 > rm ~/.local/lib/python3.10/site-packages/torch/lib/libcudnn*
+
+Now check if correct `cuDNN` libraries are found
+> sudo ldconfig
+> ldconfig -p | grep cudnn
+
+And if not, modify `LD_LIBRARY_PATH` to include `cuDNN` libraries and repeat `ldconfig` command
+
 > export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/cuda/lib64
 
 ## Xformers
 
+`xformers` is a library of optimized attention kernels for PyTorch
 Highly recommended for significant performance boost  
+
+### Stable
+
+When using release version of **PyTorch 1.13.1**, simply install `xformers` from `PyPI`:
+
+> pip install -U xformers
+
+Otherwise, build process takes a bit longer...
 
 Set your environment so `xformers` can be optimized for *your* GPU
 
