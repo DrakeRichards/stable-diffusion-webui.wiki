@@ -22,7 +22,16 @@ Note that **CUDA 12** is not yet supported by PyTorch
 
 **PyTorch 1.3.1** compiled with **CUDA 11.7**:
 
+> pip install torch torchaudio torchvision triton --force --extra-index-url https://download.pytorch.org/whl/cu117
+
+Or 
+
+**PyTorch 1.3.1** compiled with **CUDA 11.8**:
+
 > pip install torch torchaudio torchvision triton --force --extra-index-url https://download.pytorch.org/whl/cu118
+
+Check:
+
 > pip show torch  
 > 1.13.1
 
@@ -59,7 +68,7 @@ And if not, modify `LD_LIBRARY_PATH` to include `cuDNN` libraries and repeat `ld
 
 ## Xformers
 
-`xformers` is a library of optimized attention kernels for PyTorch
+`xformers` is a library of optimized attention kernels for PyTorch  
 Highly recommended for significant performance boost  
 
 ### Stable
@@ -90,6 +99,16 @@ Check functionality using:
 
 Make sure that all fields marked with `memory_efficient` are set to `available`  
 
+## Triton
+
+PyTorch 2.0 comes with its own Triton package `torchtriton` while Torch 1.3 requires separate `triton` package  
+If you have default **OpenAI** version of `triton`, uninstall it before installing `torch` **2.0**  
+Alternatively, but **OpenAI** version of `triton` from sources  
+
+Default version of `triton` package is good-enough for a fully functional system  
+unless you want to further experiment with torch `dynamo` just-in-time compiler,  
+in which case you may need to build & install <https://github.com/openai/triton> package from source
+
 ## Accelerate
 
 Recommended to run in **FP16** mode with **Dynamo** accelerators  
@@ -103,24 +122,20 @@ Otherwise, run without **Dynamo**
     Which type of machine are you using? No distributed training
     Do you want to run your training on CPU only (even if a GPU is available)? [yes/NO]: no
     Do you wish to optimize your script with torch dynamo?[yes/NO]: yes
-    Which dynamo backend would you like to use? inductor
+    Which dynamo backend would you like to use? inductor <- only if using torch 2.0+, otherwise no
     Do you want to use DeepSpeed? [yes/NO]: no
     What GPU(s) (by id) should be used for training on this machine as a comma-seperated list? [all]: all
     Do you wish to use FP16 or BF16 (mixed precision)? fp16
 
 > accelerate test
 
-## Triton
-
-PyTorch 2.0 comes with its own Triton package `torchtriton` while Torch 1.3 requires separate `triton` package  
-If you have default **OpenAI** version of `triton`, uninstall it before installing `torch` **2.0**  
-Alternatively, but **OpenAI** version of `triton` from sources  
-
-Default version of `triton` package is good-enough for a fully functional system  
-unless you want to further experiment with torch `dynamo` just-in-time compiler,  
-in which case you may need to build & install <https://github.com/openai/triton> package from source
-
 ## Python
+
+PyTorch is **NOT** compatible with Python 3.11, use 3.10 instead
+
+Just install as usual, but also possible to build from sources
+
+### Build
 
 You can install `python` itself from sources
 
