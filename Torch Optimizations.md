@@ -1,4 +1,4 @@
-## CUDA
+# CUDA
 
 Install latest version of **CUDA** that matches major version of your **PyTorch**  
 For example, CUDA 11.8 can be used with PyTorch compiled for CUDA 11.7, but CUDA 12.0 *cannot*
@@ -20,18 +20,9 @@ Note that **CUDA 12** is not yet supported by PyTorch
 
 ### Stable
 
-**PyTorch 1.3.1** compiled with **CUDA 11.7**:
+**PyTorch 2.0.0** compiled with **CUDA 11.8**:
 
-> pip install torch torchaudio torchvision triton --force --extra-index-url https://download.pytorch.org/whl/cu117
-
-Or 
-
-**PyTorch 1.3.1** compiled with **CUDA 11.8**:
-
-> pip install torch torchaudio torchvision triton --force --extra-index-url https://download.pytorch.org/whl/cu118
-
-Check:
-
+> pip install torch torchaudio torchvision triton --force --extra-index-url https://download.pytorch.org/whl/cu118  
 > pip show torch  
 > 1.13.1
 
@@ -66,16 +57,23 @@ And if not, modify `LD_LIBRARY_PATH` to include `cuDNN` libraries and repeat `ld
 
 > export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/cuda/lib64
 
-## Xformers
+## SDP cross-attention optimization  
+
+Recommended if you are using **PyTorch 2.0**  
+
+## Xformers cross-attention optimization
 
 `xformers` is a library of optimized attention kernels for PyTorch  
-Highly recommended for significant performance boost  
+Highly recommended for significant performance boost when using `Pytorch` **1.x**  
+Not required when using `Pytorch` **2.0**  
 
 ### Stable
 
 When using release version of **PyTorch 1.13.1**, simply install `xformers` from `PyPI`:
 
 > pip install -U xformers
+
+### From Source
 
 Otherwise, build process takes a bit longer...
 
@@ -101,9 +99,12 @@ Make sure that all fields marked with `memory_efficient` are set to `available`
 
 ## Triton
 
-PyTorch 2.0 comes with its own Triton package `torchtriton` while Torch 1.3 requires separate `triton` package  
-If you have default **OpenAI** version of `triton`, uninstall it before installing `torch` **2.0**  
-Alternatively, but **OpenAI** version of `triton` from sources  
+### Stable
+
+There are separate `torchtriton` and `triton` packages as well as different sources for `triton`
+To avoid confusion, uninstall any existing `triton` packages before installing `torch` and install `triton` in the same install command as `torch`
+
+### From Source
 
 Default version of `triton` package is good-enough for a fully functional system  
 unless you want to further experiment with torch `dynamo` just-in-time compiler,  
