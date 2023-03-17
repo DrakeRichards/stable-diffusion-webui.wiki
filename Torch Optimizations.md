@@ -24,7 +24,7 @@ Note that **CUDA 12** is not yet supported by PyTorch
 
 > pip install torch torchaudio torchvision triton --force --extra-index-url https://download.pytorch.org/whl/cu118  
 > pip show torch  
-> 1.13.1
+> 2.0.0
 
 ### Nighly
 
