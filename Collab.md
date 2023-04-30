@@ -12,5 +12,5 @@
 | Scholar01 | Scholar0 | N/A | M1/M2, Mov2Mov | No |
 | @brkirch | N/A | N/A | M1/M2 | No |
 | @space-nuko | shiratama | N/A | General | No |
-| @Linaqruf | N/A | N/A | Collab | No |
+| @Linaqruf | N/A | N/A | GoogleColab | No |
 | @dfaker | N/A | N/A | General | No |
