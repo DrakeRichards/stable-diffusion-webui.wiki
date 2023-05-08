@@ -1,3 +1,5 @@
+# Glossary of terms used
+
 - **Inpainting**: latent text-to-image diffusion model  
   Select part of image and replace it with semantically generated context based on output prompt  
 - **Outpainting**: technique to increase canvas and then use inpainting to fill missing parts  

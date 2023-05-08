@@ -23,7 +23,7 @@ But this is a short look at the pipeline:
 5. Denoising
    Get meaningful images from pixel signatures  
    Basically, blends what autoencoder inserted using information from diffuser  
-   (e.g. U-NET)   
+   (e.g. U-NET)
 6. Loop and repeat
    From step#3 with cross-attention to blend results  
 7. Run additional models as needed  

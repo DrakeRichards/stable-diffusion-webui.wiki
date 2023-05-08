@@ -37,6 +37,7 @@ TL;DR: Tweak **steps**, **cfg scale** and **sampler** as results will vary depen
 ## Prompt Engineering
 
 **Main groups**
+
 - **Mediums**: best starting a prompt with it after specifying artist  
   Examples: *painting, photograph, drawing, sketch*
 - **Flavors**: best left as separate token at the end of the prompt  
@@ -47,27 +48,31 @@ TL;DR: Tweak **steps**, **cfg scale** and **sampler** as results will vary depen
   Examples: *greg rutkowski, artgerm, dc comics, picasso*  
 
 **Modifiers**
+
 - **Feel**: best near the end  
-  Examples: *beautiful, sharp focus, 4k, hdr, high detailed, canon 5d  *
+  Examples: *beautiful, sharp focus, 4k, hdr, high detailed, canon 5d*
 - **Composition**: best at front, but only use if results don't fit  
   Examples: *1men, 1woman*
 
 **Negative Prompt**
+
 - Any keyword can be specified in a negative prompt as well
   Examples: *watermark*
 
 **Advanced Prompt Modifiers**  
+
 - Availability depends on implementation  
 - Specify importance of specific words: E.g. using *"(word)"* means higher value while using *"[word]"* means lower value  
 - Alternate between words: *"[word1|word2]"* if batch is 2, it will generate one image using *word1* and one image using *word2*  
 - Force include multiple objects "AND"  
 
 **Hints**
+
 - Use either artists or movements  
   Do not use both as it will confuse model  
 - Select medium that fits artist  
   It helps model a lot to know which medium to use when styling  
-- Add action after subject   
+- Add action after subject  
   Examples: portrait, standing, sitting
 - Moving things to the front of prompt may force styling, but limits choices  
   Example: *cartoon drawing of a woman as pixar* vs *pixar drawing of a woman*
