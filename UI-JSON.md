@@ -13,8 +13,8 @@
     {"id":"","label":"⇅","localized":"","hint":"Switch values"}
   ],
   "prompts": [
-    {"id":"","label":"Prompt","localized":"","hint":"Prompt"},
-    {"id":"","label":"Negative prompt","localized":"","hint":"Negative Prompt"}
+    {"id":"","label":"Prompt","localized":"","hint":"Type what you want to see in the image"},
+    {"id":"","label":"Negative prompt","localized":"","hint":"Type what you DON'T want to see in the image"}
   ],
   "tabs": [
     {"id":"","label":"From Text ","localized":"txt2img","hint":"Create image from text"},
@@ -65,12 +65,12 @@
   "txt2img tab": [
     {"id":"","label":"Sampling method","localized":"","hint":"Which algorithm to use to produce the image"},
     {"id":"","label":"Sampling steps","localized":"","hint":"How many times to improve the generated image iteratively; higher values take longer; very low values can produce bad results"},
-    {"id":"","label":"Restore faces","localized":"","hint":""},
+    {"id":"","label":"Restore faces","localized":"","hint":"Use a pre-trained model to correct the generated faces. See GFPGAN or Codeformer."},
     {"id":"","label":"Tiling","localized":"","hint":"Produce an image that can be tiled"},
-    {"id":"","label":"Hires fix","localized":"","hint":""},
+    {"id":"","label":"Hires fix","localized":"","hint":"Use a similar process as image to image to upscale and add detail to the final image."},
     {"id":"","label":"Denoising strength","localized":"","hint":"Determines how little respect the algorithm should have for image's content. At 0, nothing will change, and at 1 you'll get an unrelated image. With values below 1.0, processing will take less steps than the Sampling Steps slider specifies"},
     {"id":"","label":"Hires steps","localized":"","hint":"Number of sampling steps for upscaled picture. If 0, uses same as for original"},
-    {"id":"","label":"Upscaler","localized":"","hint":""},
+    {"id":"","label":"Upscaler","localized":"","hint":"Which pre-tarined model to use for the upscaling process."},
     {"id":"","label":"Upscale by","localized":"","hint":"Adjusts the size of the image by multiplying the original width and height by the selected value. Ignored if either Resize width to or Resize height to are non-zero"},
     {"id":"","label":"Resize width to","localized":"","hint":"Resizes image to this width. If 0, width is inferred from either of two nearby sliders"},
     {"id":"","label":"Resize height to","localized":"","hint":"Resizes image to this height. If 0, height is inferred from either of two nearby sliders"},
@@ -257,15 +257,15 @@
     {"id":"","label":"random","localized":"","hint":""}
   ],
   "settings": [
-    {"id":"","label":"Number of cached model checkpoints","localized":"","hint":""},
-    {"id":"","label":"Number of cached VAE checkpoints","localized":"","hint":""},
+    {"id":"","label":"Number of cached model checkpoints","localized":"","hint":"The amount of models to store in RAM for quick access"},
+    {"id":"","label":"Number of cached VAE checkpoints","localized":"","hint":"The amount of VAE files to store in RAM for quick access"},
     {"id":"","label":"Select VAE","localized":"","hint":""},
     {"id":"","label":"Enable splitting of hires batch processing","localized":"","hint":""},
     {"id":"","label":"When loading models attempt stream loading optimized for slow or network storage","localized":"","hint":""},
     {"id":"","label":"When loading models attempt to reuse previous model dictionary","localized":"","hint":""},
     {"id":"","label":"Disable cross-attention layer optimization","localized":"","hint":""},
-    {"id":"","label":"xFormers","localized":"","hint":""},
-    {"id":"","label":"Scaled-Dot-Product","localized":"","hint":""},
+    {"id":"","label":"xFormers","localized":"","hint":"Memory optimization. Non-Deterministic (different results each time)"},
+    {"id":"","label":"Scaled-Dot-Product","localized":"","hint":"Memory optimization. Non-Deterministic unless SDP memory attention is disabled."},
     {"id":"","label":"Doggettx's","localized":"","hint":""},
     {"id":"","label":"InvokeAI's","localized":"","hint":""},
     {"id":"","label":"Sub-quadratic","localized":"","hint":""},
