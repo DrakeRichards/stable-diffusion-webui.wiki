@@ -1,3 +1,2 @@
-- [ReadMe](https://github.com/vladmandic/automatic#readme)
-- [Todo](https://github.com/vladmandic/automatic/blob/master/TODO.md)
+- [ReadMe](https://github.com/noe999x/automatic#readme)
 - [Original Wiki](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki)
