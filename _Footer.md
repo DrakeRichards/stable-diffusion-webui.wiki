@@ -1,1 +1,1 @@
-<https://github.com/vladmandic/automatic/>
+<https://github.com/21sysai/sd-webui/>
