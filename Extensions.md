@@ -31,6 +31,9 @@
   Extensions can patch server code by providing overrides for some methods, but should do so with care  
   For example, extension can replace `forward` functions, but always consider there may be other extensions that do the same  
   So patching should never be done globally on in a way that breaks other extensions  
+- **Running platform specific code**:
+  Not everyone runs the same OS or compute backend and using platform or hardware specific code or relying on packages which are not cross-platform is just bad  
+  For example, never use platform specific designators such as `torch.to('cuda')` or `torch.float16`, always use well-defined server variables such as `device.device` and `device.dtype`  
 
 Unfortunately, looking at top-20 most popular extensions, most of them are guilty of not just one or two, but majority of the above cases and this is not isolated only to extensions that are considered broken  
 Always remember that by installing extension you give it full access to do anything and you're relying on extension author to perform all the work correctly and safely  
