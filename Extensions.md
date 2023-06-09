@@ -3,7 +3,7 @@
 ## Common Mistakes
 
 - **Execution on import**:  
-  Other than trivial `install.py` code, there should be NO CODE that executes on import  
+  There should be NO CODE that executes on import in any of the extension files (with exception of allowed trivial `install.py` code)  
   All code should be in functions/classes and executed on application callbacks  
   Failure to do so results in slow server startup (at best) or even server crashes (at worst)  
 - **Keeping all Python code in `/scripts`**:  
