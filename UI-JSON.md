@@ -1,3 +1,4 @@
+```json
 { "icons": [
   {"id":"","label":"📘","localized":"","hint":"Read generation parameters from prompt or last generation if prompt is empty into user interface"},
   {"id":"","label":"🚮","localized":"","hint":"Clear prompt"},
@@ -562,3 +563,4 @@
   {"id":"","label":"Grid margins","localized":"","hint":""}
 ]
 }
+```
