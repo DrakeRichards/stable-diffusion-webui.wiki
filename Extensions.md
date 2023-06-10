@@ -34,6 +34,9 @@
 - **Running platform specific code**:
   Not everyone runs the same OS or compute backend and using platform or hardware specific code or relying on packages which are not cross-platform is just bad  
   For example, never use platform specific designators such as `torch.to('cuda')` or `torch.float16`, always use well-defined server variables such as `device.device` and `device.dtype`  
+- **Assuming values**:
+  Never assume values, always check a well-defined varaible what is the current value and handle it accordingly
+  For example, extension may not be installed in `/extensions` folder, it may be relocated to a different folder
 
 Unfortunately, looking at top-20 most popular extensions, most of them are guilty of not just one or two, but majority of the above cases and this is not isolated only to extensions that are considered broken  
 Always remember that by installing extension you give it full access to do anything and you're relying on extension author to perform all the work correctly and safely  
