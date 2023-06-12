@@ -1,3 +1,8 @@
+## Notes:
+- Add hints displayed for each UI item
+- Do not change label directly, if you have a suggestion for a better naming, place it in localized field so changes can be tracked
+- If you want to perform validate JSON file, save it locally and run `cli/validate-locale.py`
+
 ```json
 { "icons": [
   {"id":"","label":"📘","localized":"","hint":"Read generation parameters from prompt or last generation if prompt is empty into user interface"},
