@@ -15,7 +15,7 @@
   {"id":"","label":"📒","localized":"","hint":"Fill"},
   {"id":"","label":"🎲️","localized":"","hint":"Use random seed"},
   {"id":"","label":"♻️","localized":"","hint":"Reuse previous seed"},
-  {"id":"","label":"⇅","localized":"","hint":"Switch values"}
+  {"id":"","label":"⇅","localized":"","hint":"Swap values"}
 ],
 "prompts": [
   {"id":"","label":"Prompt","localized":"","hint":"Type what you want to see in the image"},
