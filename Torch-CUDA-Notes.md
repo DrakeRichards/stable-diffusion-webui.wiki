@@ -28,9 +28,9 @@ Note that **CUDA 12** is not yet supported by PyTorch
 
 ### Nighly
 
-**PyTorch 2.1-nightly** compiled with **CUDA 11.8**:
+**PyTorch 2.1-nightly** compiled with **CUDA 12.1**:
 
-> pip install --pre torch triton torchvision torchaudio --force --extra-index-url https://download.pytorch.org/whl/nightly/cu118  
+> pip install --pre torch triton torchvision torchaudio --force --extra-index-url https://download.pytorch.org/whl/nightly/cu121  
 > pip show torch  
 > 2.1.0.dev20230305+cu118
 
