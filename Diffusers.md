@@ -1,5 +1,3 @@
-# Additional Models
-
 SD.Next includes *experimental* support for additional model pipelines  
 This includes support for additional models such as:
 
