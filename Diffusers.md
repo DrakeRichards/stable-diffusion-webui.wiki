@@ -80,6 +80,7 @@ Support for SD-XL training is expected shortly
   - `refiner`: Trained to denoise small noise levels of high quality data and uses the OpenCLIP model  
 - If you want to use `refiner` model, it is advised to add `sd_model_refiner` to **quicksettings**  
   in UI Settings -> User Interface
+- Having both `base` model and `refiner` model loaded can require significant VRAM
 - SD-XL model was trained on **1024px** images  
   You can use it with smaller sizes, but you will likely get better results with SD 1.5 models  
 - SD-XL model NSFW filter has been turned off  
@@ -90,9 +91,10 @@ Support for SD-XL training is expected shortly
   This includes trival but very visible **progress bar**  
 - Any extension that requires access to model internals will likely not work when using diffusers backend  
   This for example includes standard extensions such as `ControlNet`, `MultiDiffusion`, `LyCORIS`
+- Explict `vae` usage (soon)
+- Explicit `refiner` as postprocessing (soon)
 - Second-pass workflows such as `hires fix` are not yet implemented (soon)
 - Hypernetworks  
-- Explit VAE usage (soon)
 
 ## Performance
 
