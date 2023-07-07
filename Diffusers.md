@@ -36,6 +36,7 @@ and instead reach-out on [Discord](https://discord.gg/WqMzTUDC) using dedicated 
   or use built-in model search & download in SD.Next: **UI -> Models -> Huggingface**
 - Note that access to some models is gated  
   In which case, you need to accept model EULA and provide your huggingface token  
+- When loading safetensors models, you must specify model pipeline type: **UI -> Settings -> Diffusers -> Pipeline**
 
 ### Extra Networks
 
@@ -87,8 +88,6 @@ Support for SD-XL training is expected shortly
 
 ## Limitations
 
-- Diffusers do not have callbacks per-step, so any functionality that relies on that will not be available  
-  This includes trival but very visible **progress bar**  
 - Any extension that requires access to model internals will likely not work when using diffusers backend  
   This for example includes standard extensions such as `ControlNet`, `MultiDiffusion`, `LyCORIS`  
   *Note: application will auto-disable incompatible built-in extensions when running in diffusers mode*  
@@ -96,6 +95,7 @@ Support for SD-XL training is expected shortly
 - Explicit `refiner` as postprocessing (soon)
 - Second-pass workflows such as `hires fix` are not yet implemented (soon)
 - Hypernetworks  
+- Limited callbacks support: additional callbacks will be added as needed  
 
 ## Performance
 
