@@ -88,12 +88,13 @@ Support for SD-XL training is expected shortly
 
 ## Limitations
 
+- Skip/Stop operations are not possible while running a diffusers model  
 - Any extension that requires access to model internals will likely not work when using diffusers backend  
   This for example includes standard extensions such as `ControlNet`, `MultiDiffusion`, `LyCORIS`  
   *Note: application will auto-disable incompatible built-in extensions when running in diffusers mode*  
-- Explict `vae` usage (soon)
-- Explicit `refiner` as postprocessing (soon)
-- Second-pass workflows such as `hires fix` are not yet implemented (soon)
+- Explict `vae` usage
+- Explicit `refiner` as postprocessing
+- Second-pass workflows such as `hires fix` are not yet implemented
 - Hypernetworks  
 - Limited callbacks support: additional callbacks will be added as needed  
 
