@@ -1,2 +1,2 @@
-- [ReadMe](https://github.com/noe999x/automatic#readme)
+- [ReadMe](https://github.com/vladmandic/automatic#readme)
 - [Original Wiki](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki)
