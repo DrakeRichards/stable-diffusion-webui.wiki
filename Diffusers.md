@@ -121,5 +121,5 @@ Notes:
   - Cross-optimization: SDP
 - All being equal, diffussers seem to:
   - Use slightly less RAM and more VRAM
-  - Have highly efficient medvram/lowvram equivalents which don't loose a lot of performance  
+  - Have highly efficient medvram/lowvram equivalents which don't lose a lot of performance  
   - Faster on smaller batch sizes, slower on larger batch sizes  
