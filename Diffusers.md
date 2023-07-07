@@ -90,7 +90,8 @@ Support for SD-XL training is expected shortly
 - Diffusers do not have callbacks per-step, so any functionality that relies on that will not be available  
   This includes trival but very visible **progress bar**  
 - Any extension that requires access to model internals will likely not work when using diffusers backend  
-  This for example includes standard extensions such as `ControlNet`, `MultiDiffusion`, `LyCORIS`
+  This for example includes standard extensions such as `ControlNet`, `MultiDiffusion`, `LyCORIS`  
+  *Note: application will auto-disable incompatible built-in extensions when running in diffusers mode*  
 - Explict `vae` usage (soon)
 - Explicit `refiner` as postprocessing (soon)
 - Second-pass workflows such as `hires fix` are not yet implemented (soon)
