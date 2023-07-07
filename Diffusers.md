@@ -4,10 +4,13 @@ This includes support for additional models such as:
 - **Stable Diffusion XL**
 - **Kandinsky**
 - **Deep Floyd IF**
-- **Shap-E**
+
+And soon:
+- **Shap-E**, **UniDiffuser**, **Consistency Models**, **Diffedit Zero-Shot**
+- **Text2Video**, **Video2Video**, etc...
 
 Note that support is *experimental*, do not open [GitHub issues](https://github.com/vladmandic/automatic/issues) for those models  
-and instead reach-out on [Discord](https://discord.gg/WqMzTUDC) using dedicated channels  
+and instead reach-out on [Discord](https://discord.gg/WqMzTUDC) using dedicated `#diffusers` channels  
 
 *This has been made possible by integration of [huggingface diffusers](https://huggingface.co/docs/diffusers/index) library with help of huggingface team!*
 
