@@ -79,7 +79,7 @@ Support for SD-XL training is expected shortly
   Requires GPU with high VRAM  
   Diffusers recommend `reduce overhead` compile mode, but other methods are available as well  
   Fullgraph compile is possible (with sufficient vram) when using diffusers  
-- Note that CUDA compile only works on Linux
+- Note that some CUDA compile modes only work on Linux
 
 ## SD-XL Notes
 
