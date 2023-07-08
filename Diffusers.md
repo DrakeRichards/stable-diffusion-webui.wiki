@@ -69,7 +69,7 @@ Support for SD-XL training is expected shortly
 ### Other
 
 - Updated **System Info** tab with additional information
-- Support for `lowvram` and `medvram` modes  
+- Support for `lowvram` and `medvram` modes - Both work extremely well and are much faster than standard.
   Additional tunables are available in UI -> Settings -> Diffuser Settings  
 - Support for both default **SDP** and **xFormers** cross-optimizations  
   Other cross-optimization methods are not available  
@@ -79,6 +79,7 @@ Support for SD-XL training is expected shortly
   Requires GPU with high VRAM  
   Diffusers recommend `reduce overhead` compile mode, but other methods are available as well  
   Fullgraph compile is possible (with sufficient vram) when using diffusers  
+- Note that CUDA compile only works on Linux
 
 ## SD-XL Notes
 
