@@ -12,11 +12,20 @@ And soon:
 Note that support is *experimental*, do not open [GitHub issues](https://github.com/vladmandic/automatic/issues) for those models  
 and instead reach-out on [Discord](https://discord.gg/WqMzTUDC) using dedicated `#diffusers` channels  
 
-*This has been made possible by integration of [huggingface diffusers](https://huggingface.co/docs/diffusers/index) library with help of huggingface team!*
+*This has been made possible by integration of [huggingface diffusers](https://huggingface.co/docs/diffusers/index) library with the help of huggingface team!*
+
+
+## Install
+
+Initial support merged into `dev` branch  
+
+- Download from branch:
+  > git clone https://github.com/vladmandic/automatic -b dev diffusers  
+  > cd diffusers  
 
 ## How to
 
-- Install **SD.Next** as usual  
+- Install **SD.Next**  
 - Start with  
   `webui --backend diffusers`
 - To go back to standard execution pipeline, start with  
@@ -32,14 +41,16 @@ and instead reach-out on [Discord](https://discord.gg/WqMzTUDC) using dedicated 
 
 ### Model Access
 
-- For standard SD 1.5 and SD 2.1 models, you can use either  
-  standard *safetensor* models or *diffusers* models
-- For additional models, you can use *diffusers* models only
+- For standard **SD 1.5** and **SD 2.1** models, you can use either  
+  standard *safetensor* models (single file) or *diffusers* models (folder structure)
+- For additional models, you can use *diffusers* models only  
 - You can download diffuser models directly from [Huggingface hub](https://huggingface.co/)  
   or use built-in model search & download in SD.Next: **UI -> Models -> Huggingface**
 - Note that access to some models is gated  
   In which case, you need to accept model EULA and provide your huggingface token  
-- When loading safetensors models, you must specify model pipeline type: **UI -> Settings -> Diffusers -> Pipeline**
+- When loading safetensors models, you must specify model pipeline type in:  
+  **UI -> Settings -> Diffusers -> Pipeline**  
+  When loading huggingface models, pipeline type is automatically detected  
 
 ### Extra Networks
 
@@ -73,8 +84,8 @@ Support for SD-XL training is expected shortly
 - **CUDA model compile**  
   UI Settings -> Compute settings  
   Requires GPU with high VRAM  
-  Diffusers recommend `reduce overhead`, but other methods are available as well  
-  Fullgraph is possible (with sufficient vram) when using diffusers  
+  Diffusers recommend `reduce overhead` compile mode, but other methods are available as well  
+  Fullgraph compile is possible (with sufficient vram) when using diffusers  
 
 ## SD-XL Notes
 
@@ -83,28 +94,36 @@ Support for SD-XL training is expected shortly
   You can run SD-XL pipeline using just `base` model or load both `base` and `refiner` models  
   - `base`: Trained on images with variety of aspect ratios and uses OpenCLIP-ViT/G and CLIP-ViT/L for text encoding  
   - `refiner`: Trained to denoise small noise levels of high quality data and uses the OpenCLIP model  
-- If you want to use `refiner` model, it is advised to add `sd_model_refiner` to **quicksettings**  
+  - Having both `base` model and `refiner` model loaded can require significant VRAM
+  - If you want to use `refiner` model, it is advised to add `sd_model_refiner` to **quicksettings**  
   in UI Settings -> User Interface
-- Having both `base` model and `refiner` model loaded can require significant VRAM
 - SD-XL model was trained on **1024px** images  
   You can use it with smaller sizes, but you will likely get better results with SD 1.5 models  
 - SD-XL model NSFW filter has been turned off  
 
+### Download
+
+1. Go to UI -> Models -> Huggingface  
+2. Enter `stabilityai/stable-diffusion-xl-base-0.9` in *Select Model* and press *Download*
+3. Enter `stabilityai/stable-diffusion-xl-refiner-0.9` in *Select Model* and press *Download*
+
 ## Limitations
 
-- Skip/Stop operations are not possible while running a diffusers model  
+- *Skip*/*Stop* operations are not possible while running a diffusers model  
 - Any extension that requires access to model internals will likely not work when using diffusers backend  
   This for example includes standard extensions such as `ControlNet`, `MultiDiffusion`, `LyCORIS`  
   *Note: application will auto-disable incompatible built-in extensions when running in diffusers mode*  
-- Explict `vae` usage
-- Explicit `refiner` as postprocessing
+  If you go back to original mode, you will need to re-enable extensions  
+- Explict `vae` usage is not yet implemented  
+- Explicit `refiner` as postprocessing is not yet implemented  
 - Second-pass workflows such as `hires fix` are not yet implemented
 - Hypernetworks  
-- Limited callbacks support: additional callbacks will be added as needed  
+- Limited callbacks support for scripts/extensions: additional callbacks will be added as needed  
 
 ## Performance
 
-Comparison of original stable diffusion pipeline and diffusers pipeline
+Comparison of original stable diffusion pipeline and diffusers pipeline when using standard SD 1.5 model  
+Performance is measured for `batch-size` 1, 2, 4, 8 16  
 
 | pipeline | performance it/s | memory cpu/gpu |
 | --- | --- | --- |
@@ -118,12 +137,7 @@ Comparison of original stable diffusion pipeline and diffusers pipeline
 
 Notes:
 
-- Performance is measured using standard SD 1.5 model
-- Performance is measured for `batch-size` 1, 2, 4, 8 16
-- Test environment:
-  - nVidia RTX 3060 GPU
-  - Torch 2.1-nightly with CUDA 12.1
-  - Cross-optimization: SDP
+- Test environment: nVidia RTX 3060 GPU, Torch 2.1-nightly with CUDA 12.1, Cross-optimization: SDP
 - All being equal, diffussers seem to:
   - Use slightly less RAM and more VRAM
   - Have highly efficient medvram/lowvram equivalents which don't lose a lot of performance  
