@@ -22,7 +22,8 @@ and instead reach-out on [Discord](https://discord.gg/WqMzTUDC) using dedicated 
 - To go back to standard execution pipeline, start with  
   `webui --backend original`
 
-Note that selection is persistent, so if you start with `--backend diffusers`, all subsequent starts will be the same until you go back with `--backend original`
+Note that selection is persistent, so if you start with `--backend diffusers`, all subsequent starts  
+will be the same until you go back with `--backend original`
 
 ## Integration
 
@@ -44,8 +45,8 @@ Note that selection is persistent, so if you start with `--backend diffusers`, a
 - When loading safetensors models, you must specify model pipeline type in:  
   **UI -> Settings -> Diffusers -> Pipeline**  
   When loading huggingface models, pipeline type is automatically detected  
-- Note that if you see this error message `Diffuser model downloaded error: model=stabilityai/stable-diffusion-etc  
-  [Errno 2] No such file or directory:`, you need to go to the HuggingFace page and accept the EULA for that model.
+- If you get this `Diffuser model downloaded error: model=stabilityai/stable-diffusion-etc [Errno 2] No such file or directory:`  
+  you need to go to the HuggingFace page and accept the EULA for that model.
 
 ### Extra Networks
 
@@ -71,7 +72,7 @@ Support for SD-XL training is expected shortly
 ### Other
 
 - Updated **System Info** tab with additional information
-- Support for `lowvram` and `medvram` modes - Both work extremely well and are much faster than standard.
+- Support for `lowvram` and `medvram` modes - Both work extremely well  
   Additional tunables are available in UI -> Settings -> Diffuser Settings  
 - Support for both default **SDP** and **xFormers** cross-optimizations  
   Other cross-optimization methods are not available  
