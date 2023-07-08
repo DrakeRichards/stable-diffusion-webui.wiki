@@ -22,7 +22,7 @@ and instead reach-out on [Discord](https://discord.gg/WqMzTUDC) using dedicated 
 - To go back to standard execution pipeline, start with  
   `webui --backend original`
 
-Note that selection is persistent, so if you start with `backend diffusers`, all subsequent starts will be the same until you go back with `backend original`
+Note that selection is persistent, so if you start with `--backend diffusers`, all subsequent starts will be the same until you go back with `--backend original`
 
 ## Integration
 
