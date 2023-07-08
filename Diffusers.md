@@ -107,6 +107,8 @@ Support for SD-XL training is expected shortly
 2. Enter `stabilityai/stable-diffusion-xl-base-0.9` in *Select Model* and press *Download*
 3. Enter `stabilityai/stable-diffusion-xl-refiner-0.9` in *Select Model* and press *Download*
 
+*Do not attempt to use `safetensors` version of SD-XL until full support is added (soon)*
+
 ## Limitations
 
 - *Skip*/*Stop* operations are not possible while running a diffusers model  
