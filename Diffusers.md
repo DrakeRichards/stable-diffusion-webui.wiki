@@ -78,8 +78,9 @@ Support for SD-XL training is expected shortly
 
 ## SD-XL Notes
 
+- [SD-XL Technical Report](https://github.com/Stability-AI/generative-models/blob/main/assets/sdxl_report.pdf)
 - SD-XL model is designed as two-stage model  
-  You can run SD-XL pipeline using just `base` model, but for best results, load both `base` and `refiner` models  
+  You can run SD-XL pipeline using just `base` model or load both `base` and `refiner` models  
   - `base`: Trained on images with variety of aspect ratios and uses OpenCLIP-ViT/G and CLIP-ViT/L for text encoding  
   - `refiner`: Trained to denoise small noise levels of high quality data and uses the OpenCLIP model  
 - If you want to use `refiner` model, it is advised to add `sd_model_refiner` to **quicksettings**  
