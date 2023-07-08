@@ -14,22 +14,15 @@ and instead reach-out on [Discord](https://discord.gg/WqMzTUDC) using dedicated 
 
 *This has been made possible by integration of [huggingface diffusers](https://huggingface.co/docs/diffusers/index) library with the help of huggingface team!*
 
-
-## Install
-
-Initial support merged into `dev` branch  
-
-- Download from branch:
-  > git clone https://github.com/vladmandic/automatic -b dev diffusers  
-  > cd diffusers  
-
 ## How to
 
-- Install **SD.Next**  
+- Install **SD.Next** as usual  
 - Start with  
   `webui --backend diffusers`
 - To go back to standard execution pipeline, start with  
   `webui --backend original`
+
+Note that selection is persistent, so if you start with `backend diffusers`, all subsequent starts will be the same until you go back with `backend original`
 
 ## Integration
 
