@@ -102,7 +102,7 @@ Support for SD-XL training is expected shortly
 
 1. Go to https://huggingface.co/stabilityai/stable-diffusion-xl-base-0.9/tree/main and fill out form.
 2. On the Huggingface Website go to your Profile -> Settings -> Access Tokens. Generate an Access Token and copy that. 
-3. Go to UI -> Models -> Huggingface and enter the Access Token.
+3. Go to UI -> Models -> Huggingface and enter the Access Token in *Huggingface token*
 4. Enter `stabilityai/stable-diffusion-xl-base-0.9` in *Select Model* and press *Download*
 5. Enter `stabilityai/stable-diffusion-xl-refiner-0.9` in *Select Model* and press *Download*
 
