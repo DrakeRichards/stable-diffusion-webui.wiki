@@ -17,13 +17,8 @@ and instead reach-out on [Discord](https://discord.gg/WqMzTUDC) using dedicated 
 ## How to
 
 - Install **SD.Next** as usual  
-- Start with  
-  `webui --backend diffusers`
-- To go back to standard execution pipeline, start with  
-  `webui --backend original`
-
-Note that selection is persistent, so if you start with `--backend diffusers`, all subsequent starts  
-will be the same until you go back with `--backend original`
+- The Backends, Original and Diffusers, can now be switched on the fly inside the application.  
+You can remove your `--backend` commands.
 
 ## Integration
 
