@@ -24,7 +24,7 @@ You can remove your `--backend` commands.
 
 ### Standard workflows  
 
-- **txt2txt**
+- **txt2img**
 - **img2img**
 - **process**
 
