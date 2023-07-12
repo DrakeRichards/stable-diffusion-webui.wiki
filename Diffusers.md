@@ -18,7 +18,8 @@ and instead reach-out on [Discord](https://discord.gg/WqMzTUDC) using dedicated 
 
 - Install **SD.Next** as usual  
 - The Backends, Original and Diffusers, can now be switched on the fly inside the application.  
-You can remove your `--backend` commands.
+This means you can remove your `--backend` commands (hopefully).  
+If you encounter issues, use `--backend diffusers` and `--backend original`.
 
 ## Integration
 
