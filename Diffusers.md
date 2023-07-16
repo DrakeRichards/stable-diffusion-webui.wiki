@@ -43,7 +43,7 @@ Nvidia Graphics Card Note:
     - Consider disabling `checkpoint autoload on server start` if desired.
     - Apply the settings, which will also apply some new defaults.  
 
-3. SDXL Download
+3. SD-XL Download
     - Go to the Models tab and select Huggingface.
     - Enter your Huggingface token in the provided area.
     - Download the following two models by placing these, one by one, into the `Select model` field and then hit `Download model`:
@@ -52,8 +52,22 @@ Nvidia Graphics Card Note:
 
     Note: Wait until the first finishes before executing the second download. Check your console for live status.
 
-4. Disable Extensions and Restart:
-    - From the Extensions tab, uncheck the boxes for ControlNet and MultiDiffusion, as they are not currently compatible with SDXL.  
+4. SD-XL VAE Download  
+    This is completely optional as SD-XL contains a built-in VAE.  
+    Only difference is that 3rd party VAE is pruned to fp16 format, so its lighter on VRAM usage.  
+    - Create folder under `models/VAE` and give it a name - folder name will be used as VAE name  
+      If folder name is exactly the same as model name, it will be auto-detected and used if VAE is set to "Automatic"
+    - Go to <https://huggingface.co/madebyollin/sdxl-vae-fp16-fix/tree/main>  
+      Download `config.json`  
+      Download `diffusion_pytorch_model.safetensors` *or* `sdxl_vae.safetensors` and rename it to `diffusion_pytorch_model.fp16.safetensors`
+      (no other files are needed)  
+      Unlike with original workflow, VAE sits in a separate folder with config since each model has a different VAE configuration  
+    - Click refesh VAE list in UI and select VAE
+    - VAE is loaded as part of model load, so either restart app or reload model
+
+
+5. Disable Extensions and Restart:
+    - From the Extensions tab, uncheck the boxes for **ControlNet** and **MultiDiffusion**, as they are not currently compatible with SDXL.  
     Then press `Apply changes & restart server` to initiate a restart to apply the changes.
     - After selecting the diffusers backend and performing the restart, users can explore the Settings/Samplers section to enable the desired samplers for their specific requirements.
 
