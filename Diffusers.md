@@ -175,7 +175,7 @@ Support for SD-XL training is expected shortly
   If you go back to original mode, you will need to re-enable extensions  
 - Explict `vae` usage is not yet implemented  
 - Explicit `refiner` as postprocessing is not yet implemented  
-- Second-pass workflows such as `hires fix` are not yet implemented
+- Workflows such as `hires fix` are not yet implemented
 - Hypernetworks  
 - Limited callbacks support for scripts/extensions: additional callbacks will be added as needed  
 
