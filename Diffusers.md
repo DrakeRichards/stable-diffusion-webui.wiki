@@ -10,9 +10,6 @@ And soon:
 - **Shap-E**, **UniDiffuser**, **Consistency Models**, **Diffedit Zero-Shot**
 - **Text2Video**, **Video2Video**, etc...
 
-Note that support is *experimental*, do not open [GitHub issues](https://github.com/vladmandic/automatic/issues) for those models  
-and instead reach-out on [Discord](https://discord.gg/WqMzTUDC) using dedicated `#diffusers-sdxl` channel  
-
 *This has been made possible by integration of [huggingface diffusers](https://huggingface.co/docs/diffusers/index) library with the help of huggingface team!*
 
 ## How to
