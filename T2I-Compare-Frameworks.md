@@ -1,4 +1,4 @@
-# Generative Art Framework Comparisment
+# Generative Art Framework Comparison
 
 ## Most Popular
 
@@ -12,7 +12,7 @@ Notes:
 - Commonly used is v2 which is better and smaller than v1  
   and its getting smaller and faster in each iteration  
 - Best of available ones for human images  
-- Style transfers or model modifers are charged extra  
+- Style transfers or model modifiers are charged extra  
 - **Dall-E** is also licensed to 3rd parties as embedded engine:  
   Microsoft Designer, etc.  
 - **Craiyon** as free smaller version (was "Dall-E Mini", but renamed due to copyright)  
@@ -27,7 +27,7 @@ Lead: David Holz
 Notes:  
 
 - Developed by research lab after lead sold his previous startup
-- Quickest deccent looking results, but little tuning available  
+- Quickest decent looking results, but little tuning available  
 - Results are often painting-like regardless of desired style  
 - Often better 3D-effect than others  
 
@@ -45,14 +45,14 @@ Notes:
 - Best results when using inpainting and adding of negative prompts  
 - Version v2 removes styles from plenty authors and reduces tunables  
   Better photo-realistic results, but prompts require far more complexity to guide it  
-- Official commerical product via **Stability.AI DreamStudio** <https://beta.dreamstudio.ai/dream>  
+- Official commercial product via **Stability.AI DreamStudio** <https://beta.dreamstudio.ai/dream>  
 
 ## Promising but not Available:
 
 ### nVidia eDiff-I  
 
 URL: <https://deepimagination.cc/eDiff-I/>  
-Usage: Not (yet) publicily available  
+Usage: Not (yet) publicly available  
 Training size: 9.1B params  
 Note:  
 
@@ -63,7 +63,7 @@ Note:
 
 URL: <https://ai.facebook.com/blog/greater-creative-control-for-ai-image-generation/>  
 Training size: 4B params  
-Usage: Not publicily available  
+Usage: Not publicly available  
 Notes:  
 - Future is likely meta internal tool until it becomes a filter for IG/FG or something  
 - Can also generate videos: Make-a-Video  
@@ -71,20 +71,20 @@ Notes:
 ### Google Imagen  
 
 URL: <https://imagen.research.google/>  
-Usage: Not publicily available  
+Usage: Not publicly available  
 Training size: 7.9B params  
 Notes:  
 
 - High-end research from **Google Brain**, not a commercial product  
 - This is commonly used as a benchmark and reference point to see how good any other product is  
 - Can also generate videos: <https://imagen.research.google/video/>  
-- **Google DreamBooth** looks to separate algorithym to allow to  
+- **Google DreamBooth** looks to separate algorithm to allow to  
   apply **Imagen** textual inversion techniques to other trained models: <https://dreambooth.github.io/>
 
 ### Google Parti  
 
 URL: <https://parti.research.google/>  
-Usage: Not publicily available  
+Usage: Not publicly available  
 Training size: 20B params  
 Notes:
 
