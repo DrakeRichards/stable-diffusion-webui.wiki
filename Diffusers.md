@@ -16,7 +16,7 @@ And soon:
 
 Nvidia Graphics Card Note:
 
-- Please note that if you are using an Nvidia graphics card in Windows 10/11, ensure that your driver version is optimial  
+- Please note that if you are using an Nvidia graphics card in Windows 10/11, ensure that your driver version is optimal  
   If needed, roll back to the last 531 version by downloading it from this link: [Download Nvidia Driver 531.79](https://www.nvidia.com/download/driverResults.aspx/204772/en-us/).
 
 1. Install SD.Next:
@@ -194,7 +194,7 @@ Performance is measured for `batch-size` 1, 2, 4, 8 16
 Notes:
 
 - Test environment: nVidia RTX 3060 GPU, Torch 2.1-nightly with CUDA 12.1, Cross-optimization: SDP
-- All being equal, diffussers seem to:
+- All being equal, diffusers seem to:
   - Use slightly less RAM and more VRAM
   - Have highly efficient medvram/lowvram equivalents which don't lose a lot of performance  
   - Faster on smaller batch sizes, slower on larger batch sizes  
