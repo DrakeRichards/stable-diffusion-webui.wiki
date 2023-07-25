@@ -26,7 +26,7 @@ Note that **CUDA 12** is not yet supported by PyTorch
 > pip show torch  
 > 2.0.0
 
-### Nighly
+### Nightly
 
 **PyTorch 2.1-nightly** compiled with **CUDA 12.1**:
 
