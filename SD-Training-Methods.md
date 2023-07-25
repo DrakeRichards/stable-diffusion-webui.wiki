@@ -16,7 +16,7 @@
 
 - assign vector to a new concept with originally one vector per embedding, hacks to enable multi-vector embeddings  
   works by expanding vocabulary of a model, but majority of learned content is actually assembled from existing concepts  
-  can be considered as a formula on which already leanrned weights should be combined to achieve learned concept  
+  can be considered as a formula on which already learned weights should be combined to achieve learned concept  
 - size 768/1024b per vector
 - verdict: best currently viable short-term training solution
 
@@ -35,7 +35,7 @@
   similar speed and memory requirements to embedding training and supposedly gives better results in less steps
 - size ~50mb
 - origin: cmu
-- vertict: possibly promising, requires further investigation, surprisingly low chatter on this topic
+- verdict: possibly promising, requires further investigation, surprisingly low chatter on this topic
 
 ## hypernetwork
 
@@ -43,22 +43,22 @@
   works like adaptive head that steers model in a learned direction so primary use-case is style transfer, not concept transfer
 - size is limited to learned layers, ~100-200mb
 - origin: leaked from novel.ai
-- vertict: lower priority as concept transfer is more important than style transfer
+- verdict: lower priority as concept transfer is more important than style transfer
 
 ## null-text inversion
 
-- similar concept to textual inversion, but trains uncodintional embedding that is used for classifier free guidance instead of text embedding  
-  resulting embedding is apprarently more detailed than standard textual embedding
+- similar concept to textual inversion, but trains unconditional embedding that is used for classifier free guidance instead of text embedding  
+  resulting embedding is apparently more detailed than standard textual embedding
 - size is larger but comparable to textual inversion
 - origin: google
-- vertict: possibly promising, requires further investigation, but no working prototype as of yet
+- verdict: possibly promising, requires further investigation, but no working prototype as of yet
 
 ## clip inversion
 
 - similar concept to textual inversion, but uses clip embedding instead of text embedding  
 - size is same as textual inversion
 - origin: google
-- verdic: prohibitive due to requirement of specialy fine-tuned model as a starting point
+- verdict: prohibitive due to requirement of specially fine-tuned model as a starting point
 
 ## dream artist
 
@@ -72,7 +72,7 @@
 - similar to model fine-tuning except it adds information on top of model instead of forgetting/overwriting existing concepts  
 - size is equal to original model size, ~2-7gb
 - origin: google, but heavily modified by independent work
-- vertict: prohibitive due to resulting size and requirement to load full model on-demand
+- verdict: prohibitive due to resulting size and requirement to load full model on-demand
 
 ## lora
 
