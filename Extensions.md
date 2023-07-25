@@ -22,7 +22,7 @@
 - **Executing code when disabled**:  
   If extension is not enabled, it should not perform any work in callbacks it is registered for and always perform early-exit when work is not needed  
   This can result in pre/during/post generate delays for no apparent reasons  
-  Typical problem would be ~0.5sec delay before generate start - which quickly adds up to overal time-to-generate regardless of how fast generate actually is  
+  Typical problem would be ~0.5sec delay before generate start - which quickly adds up to overall time-to-generate regardless of how fast generate actually is  
 - **Unsafe references**:  
   Extensions can access server variables either directly or as provided via callbacks, but content of those variables should be handled with care  
   For example, extension can access `image.info` property, but there is no guarantee that property will exist for all images - always use safe access methods like `get()` or `getattr()`  
@@ -35,7 +35,7 @@
   Not everyone runs the same OS or compute backend and using platform or hardware specific code or relying on packages which are not cross-platform is just bad  
   For example, never use platform specific designators such as `torch.to('cuda')` or `torch.float16`, always use well-defined server variables such as `device.device` and `device.dtype`  
 - **Assuming values**:
-  Never assume values, always check a well-defined varaible what is the current value and handle it accordingly
+  Never assume values, always check a well-defined variable what is the current value and handle it accordingly
   For example, extension may not be installed in `/extensions` folder, it may be relocated to a different folder
 
 Unfortunately, looking at top-20 most popular extensions, most of them are guilty of not just one or two, but majority of the above cases and this is not isolated only to extensions that are considered broken  
@@ -58,13 +58,13 @@ Note: any of the files are optional
   Preload should perform no other work or access any other modules
 - `/install.py`  
   Loaded early during server startup to install any optional requirements  
-  Must use well defined server functions such as `launch.run_pip` and access only modules explictly marked as safe at the early stages of server startup  
+  Must use well defined server functions such as `launch.run_pip` and access only modules explicitly marked as safe at the early stages of server startup  
   Do not do direct OS calls or perform any other work other than basic installation
 - `/javascript/*.js`  
   All JS files in a folder are added as-is
-  There should be no work done in JS scripts other than definining functions/variables and registering callbacks that will be executed at appropriate time
+  There should be no work done in JS scripts other than defining functions/variables and registering callbacks that will be executed at appropriate time
 - `/style.css`  
   Style is added as-is  
 - `/scripts/*.py`  
-  This is intended as a main entry-point for extension and every file is loaded by the server durign startup
-  There should be no work done in Python scripts other than definining functions/variables and registering callbacks that will be executed at appropriate time
+  This is intended as a main entry-point for extension and every file is loaded by the server during startup
+  There should be no work done in Python scripts other than defining functions/variables and registering callbacks that will be executed at appropriate time
