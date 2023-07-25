@@ -1,6 +1,6 @@
 ## Params
 
-TL;DR: Tweak **steps**, **cfg scale** and **sampler** as results will vary depening on combination of all three  
+TL;DR: Tweak **steps**, **cfg scale** and **sampler** as results will vary depending on combination of all three  
 
 - **Encoder**  
   Which text tokenizer to use, SD typically uses `CLiP`, but others can be substituted (`BERT`, `GPTx`, etc)  
@@ -27,7 +27,7 @@ TL;DR: Tweak **steps**, **cfg scale** and **sampler** as results will vary depen
   Higher number of steps increases definition/precision/complexity of most important objects, but can completely remove secondary objects  
   At extreme steps values, all samplers converge since all noise is eventually removed  
 - **Samplers**  
-  Which algorithm or lighweight ML model to use to add noise in each step before diffusion  
+  Which algorithm or lightweight ML model to use to add noise in each step before diffusion  
   Different samplers are better at specific steps ranges and styles.  
   Different implementations of SD can prepackage different samplers  
   - Using different samplers may require different number of steps before noise is removed  
