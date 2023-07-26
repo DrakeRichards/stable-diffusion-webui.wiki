@@ -7,6 +7,7 @@ Prerequisites: [Install Python and Git](#install-python-and-git)
     - Navigate into the cloned directory. 
     - DirectML/AMD owners on Windows should additionally start with `--use-directml`
     - ROCm/Linux users can optionally start with `--use-rocm` if your setup is not autodetected.
+    - Intel OneAPI XPU users should start with `--use-ipex`
     - Run `webui.bat --debug` (Windows) or `webui.sh --debug` (Linux/Mac) to start the web interface.
     - It is recommended to include the `--debug` for more detailed information during the initial setup and for later tech support  
       if necessary, at least for the time being for support purposes until the Diffusers backend is feature complete from HF, as well  
