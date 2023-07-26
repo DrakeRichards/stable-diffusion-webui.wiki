@@ -9,9 +9,9 @@ Prerequisites: [Install Python and Git](#install-python-and-git)
     - ROCm/Linux users can optionally start with `--use-rocm` if your setup is not autodetected.
     - Intel OneAPI XPU users should start with `--use-ipex`
     - Run `webui.bat --debug` (Windows) or `webui.sh --debug` (Linux/Mac) to start the web interface.
-    - It is recommended to include the `--debug` for more detailed information during the initial setup and for later tech support  
-      if necessary, at least for the time being for support purposes until the Diffusers backend is feature complete from HF, as well  
-      as potential compatibility issues.
+    - For the initial setup and future tech support, it is advisable to include the `--debug` option. This will provide  
+      more detailed information, which can be helpful until the Diffusers backend becomes fully feature complete from  
+      HF (Huggingface) and any potential compatibility issues are resolved.
     - When asked to download the default model, you can safely choose "N" to skip the download.
 
 2. Initial Setup:
@@ -23,6 +23,11 @@ Prerequisites: [Install Python and Git](#install-python-and-git)
       and `sd_backend` to the Quicksettings, this will make controlling SDXL much easier.
     - Optionally, we have just added a new theme, `Amethyst-Nightfall`, (It's purple!) you can select that at the top in UI theme.
     - Apply the settings, which will also apply some defaults from built-in extensions, then hit Restart Server.
+
+## Installing SDXL
+To use SDXL with SD.Next, all you need to do is download these two files into your models folder.  
+[SD-XL Base](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/sd_xl_base_1.0.safetensors)  
+[SD-XL Refiner](https://huggingface.co/stabilityai/stable-diffusion-xl-refiner-1.0/blob/main/sd_xl_refiner_1.0.safetensors)
 
 ## Install Python and Git
 
