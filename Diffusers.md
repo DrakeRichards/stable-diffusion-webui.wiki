@@ -14,71 +14,7 @@ And soon:
 
 ## How to
 
-Nvidia Graphics Card Note:
-
-- Please note that if you are using an Nvidia graphics card in Windows 10/11, ensure that your driver version is optimal  
-  If needed, roll back to the last 531 version by downloading it from this link: [Download Nvidia Driver 531.79](https://www.nvidia.com/download/driverResults.aspx/204772/en-us/).
-
-1. Install SD.Next:
-    - Clone the repository by running `git clone https://github.com/vladmandic/automatic <target dir name if desired>` in the desired target directory.
-    - Navigate into the cloned directory and run `webui.bat` (Windows) or `webui.sh` (Linux/Mac) to start the web interface.
-    - It is recommended to include the `--debug` option for more detailed information during the initial setup and for later tech support if necessary,
-      at least for the time being.
-    - When asked to download the default model, you can safely choose "N" to skip the download.
-
-    Note: If the web interface terminates with an `ImportError: cannot import name 'deprecated' from 'typing_extensions'` on the first run, this is expected and unavoidable, simply run it again.
-
-2. Initial Setup:
-    - Once the web interface starts running after the second start-up, follow these settings in the Settings tab:
-    - If you already have models, LoRAs, embeddings, LyCORIS, set your `System Paths` now to save trouble in the future.  
-      Pay special attention to the Diffusers entry as that is where diffusers models will download to.
-    - Go to Settings/Diffusers Settings.
-    - Check the following options:
-      - `Select diffuser pipeline when loading from safetensors` (set it to `Stable Diffusion XL`)
-      - `Move base model to CPU when using refiner` and `Move refiner model to CPU when not in use.`
-    - Optionally, add `sd_backend`, `diffusers_pipeline`, and `sd_model_refiner` to the Quicksettings list in Settings/User Interface.
-    - Consider disabling `checkpoint autoload on server start` if desired.
-    - Apply the settings, which will also apply some new defaults.  
-
-3. SD-XL Download
-    - Go to the Models tab and select Huggingface.
-    - Enter your Huggingface token in the provided area.
-    - Download the following two models by placing these, one by one, into the `Select model` field and then hit `Download model`:
-      - `stabilityai/stable-diffusion-xl-base-0.9`
-      - `stabilityai/stable-diffusion-xl-refiner-0.9`  
-
-    Note: Wait until the first finishes before executing the second download. Check your console for live status.
-
-4. SD-XL VAE Download  
-    This is completely optional as SD-XL contains a built-in VAE.  
-    Only difference is that 3rd party VAE is pruned to fp16 format, so its lighter on VRAM usage.  
-    - Create folder under `models/VAE` and give it a name - folder name will be used as VAE name  
-      If folder name is exactly the same as model name, it will be auto-detected and used if VAE is set to "Automatic"
-    - Go to <https://huggingface.co/madebyollin/sdxl-vae-fp16-fix/tree/main>  
-      Download `config.json`  
-      Download `diffusion_pytorch_model.safetensors` *or* `sdxl_vae.safetensors` and rename it to `diffusion_pytorch_model.fp16.safetensors`
-      (no other files are needed)  
-      Unlike with original workflow, VAE sits in a separate folder with config since each model has a different VAE configuration  
-    - Click refesh VAE list in UI and select VAE
-    - VAE is loaded as part of model load, so either restart app or reload model
-
-
-5. Disable Extensions and Restart:
-    - From the Extensions tab, uncheck the boxes for **ControlNet** and **MultiDiffusion**, as they are not currently compatible with SDXL.  
-    Then press `Apply changes & restart server` to initiate a restart to apply the changes.
-    - After selecting the diffusers backend and performing the restart, users can explore the Settings/Samplers section to enable the desired samplers for their specific requirements.
-
-Once you have completed these steps, you should be ready to generate images using SD.Next with the specified settings and models. Simply select `stabilityai/stable-diffusion-xl-base-0.9` from the checkpoint dropdown, the Refiner is enabled in the Highres fix region.
-
-*Enjoy your new SDXL image generation!*
-
-*Additional Notes:*
-
-1. Minimum Image Size: Please ensure that the minimum image size is set to `1024x1024`, as anything smaller will result in significantly reduced quality.
-2. Command line arguments: Users may execute SD.Next without specifying the `--backend diffusers` or `--backend original` options, as the application should switch between them live.  
-   However, these options are still available if you intend to only work with one of them.
-3. Performance: For users with graphics cards with 12GB VRAM or less, it is recommended to consider using the `--medvram` and/or `--lowvram` options for improved performance.  
-   While not necessary, these options can help ensure optimal performance on lower VRAM cards and allow the generation of larger images.
+Moved to [Installation](https://github.com/vladmandic/automatic/wiki/Installation) and [SDXL](https://github.com/vladmandic/automatic/wiki/SDXL)
 
 ## Integration
 
