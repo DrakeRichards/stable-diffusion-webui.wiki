@@ -27,10 +27,52 @@ at the top of your screen should look like this (assuming you were using SDXL):
 * Next select the sd_xl_base_1.0.safetensors file from the Checkpoint dropdown.
 * (optional) Finally select the sd_xl_refiner_1.0.safetensors file from the Refiner dropdown.
 
-After you do that, you should be good to go! Generate away!
+## MEDVRAM and LOWVRAM
 
-To use the Refiner you will need to activate Second Pass, but you will likely not find it necessary for many  
-images, depending on your hardware you may wish to only use that for images you want to keep or enhance.
+If you have a GPU with 10GB or less, or simply desire to create much larger batches of SD-XL images than is normally  
+possible with any amount of VRAM, you have two options now:
+
+### MEDVRAM
+
+Simply start your SD.Next session with `--medvram` as a command line argument to **greatly** reduce VRAM requirements  
+at the cost of inference speed.  
+
+Optionally, if you did not start with `--medvram` you may also go into the `Settings` tab to the `Diffusers settings` page  
+and enable these three checkboxes:  
+
+![image](https://github.com/vladmandic/automatic/assets/108482020/d01c06bb-573f-417e-b909-a4f0833c8e16)
+
+Be aware that you may not use `Enable Sequential CPU offload` while using `--medvram` or having those  `Move To` options  
+active, as the `Move To` options essentially are `--medvram`, and they are mutually exclusive.
+
+### LOWVRAM
+
+If your GPU has 8GB or less, start your SD.Next session with `--lowvram` as a command line argument to **vastly** reduce  
+VRAM requirements at the cost of even more inference speed. This is essentially the `Enable Sequential CPU offload` setting.
+  
+It may not be used with any of the `Move To` options, however it doesn't need them. 
+
+Using this setting, your generations will take even longer, but you will be able to do *ridiculously* large batches of SD-XL  
+images, up to and including 24 on a 12GB GPU.
+
+We look forward to seeing how large your batches can get, do let us know on the Discord server, and we **HIGHLY RECOMMEND** that  
+you continue down this guide and configure your SD.Next with the Fixed FP6 VAE!
+
+## Fixed FP16 VAE
+It is currently recommended to use a **Fixed FP16 VAE** rather than the ones built into the SD-XL base and refiner for  
+significant reductions in VRAM (from 6GB of VRAM to <1GB VRAM) and a doubling of VAE processing speed.
+
+Below are the instructions for installation and use.
+- Create a folder named `sdxl-vae-fp16-fix`
+- [Download VAE config file](https://huggingface.co/madebyollin/sdxl-vae-fp16-fix/blob/main/config.json) to that folder
+- [Download Fixed FP16 VAE](https://huggingface.co/madebyollin/sdxl-vae-fp16-fix/blob/main/diffusion_pytorch_model.safetensors) to that folder
+- Rename `diffusion_pytorch_model.safetensors` to `diffusion_pytorch_model.fp16.safetensors`
+- Move the `sdxl-vae-fp16-fix` folder into the `automatic/models/VAE` (or your custom location) folder, if the `VAE` folder does not exist, create it.
+- In your `Settings` tab, go to `Diffusers settings` and set `VAE Upcasting` to `False` and hit Apply.
+- Select the `sdxl-vae-fp16-fix VAE` and hit `Restart server` or simply `Reload Checkpoint` to reload the model.
+
+You should be good to go, Enjoy the huge performance boost!
+
 
 ## Using SD-XL Refiner
 
