@@ -67,13 +67,13 @@ Recommended if you are using **PyTorch 2.0**
 Highly recommended for significant performance boost when using `Pytorch` **1.x**  
 Not required when using `Pytorch` **2.0**  
 
-### Stable
+### xFormers Stable
 
 When using release version of **PyTorch 1.13.1**, simply install `xformers` from `PyPI`:
 
 > pip install -U xformers
 
-### From Source
+### xFormers From Source
 
 Otherwise, build process takes a bit longer...
 
@@ -99,12 +99,12 @@ Make sure that all fields marked with `memory_efficient` are set to `available`
 
 ## Triton
 
-### Stable
+### Triton Stable
 
 There are separate `torchtriton` and `triton` packages as well as different sources for `triton`
 To avoid confusion, uninstall any existing `triton` packages before installing `torch` and install `triton` in the same install command as `torch`
 
-### From Source
+### Triton From Source
 
 Default version of `triton` package is good-enough for a fully functional system  
 unless you want to further experiment with torch `dynamo` just-in-time compiler,  
@@ -164,9 +164,9 @@ Switch to new `python`:
 > python -m pip install --pre torch triton torchaudio torchvision --extra-index-url https://download.pytorch.org/whl/nightly/cu118 --force  
 > python -c 'import torch; print(torch.__path__, torch.__version__)'  
 
-# nVidia CUDA
+## nVidia CUDA
 
-## Windows WSL2
+### Windows WSL2
 
 Requirements:
 - Latest versions of Windows: not included in RTM  
@@ -179,7 +179,7 @@ Links:
 - [Ubuntu install docs](https://ubuntu.com/blog/getting-started-with-cuda-on-ubuntu-on-wsl-2)
 - [CUDA download](https://developer.nvidia.com/cuda-downloads)
 
-## Install
+### Install
 
 Install both `CUDA` and `cuDNN`  
 - Note: Do not install drivers if running in VM, let host drivers be as-is  
@@ -191,7 +191,7 @@ Install using either:
 - Add nVidia repository and install using `apt`
 - Download installer and install manually  
 
-## Check
+### Check
 
 Is CUDA detected and versions:
 
@@ -227,7 +227,7 @@ List is long, but minimum packages are:
       "version" : "11.6.1"
     },
 
-## NVCC
+### NVCC
 
 Test:
 

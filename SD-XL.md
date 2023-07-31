@@ -40,16 +40,16 @@ on at all times, they save large amounts of memory and the performance reduction
 "Model Shuffle" is a memory optimization feature that dynamically moves different parts of the model between the GPU and CPU to  
 efficiently utilize VRAM. This is enabled when the following 3 options are Enabled in the Diffusers settings page:
 
-- Move the base model to CPU when using the refiner.
-- Move the refiner model to CPU when not in use.
-- Move the UNet to CPU during VAE decoding.
+* Move the base model to CPU when using the refiner.
+* Move the refiner model to CPU when not in use.
+* Move the UNet to CPU during VAE decoding.
 
 To use `Model Shuffling` do not have `--medvram` or `--lowvram` active, then use the following settings:
 
 ![image](https://github.com/vladmandic/automatic/assets/108482020/ccc9c43b-fa69-4a53-b55f-607d67b74ed5)
 
 The important parts are these 3 checkboxes:
- 
+
 ![image](https://github.com/vladmandic/automatic/assets/108482020/d01c06bb-573f-417e-b909-a4f0833c8e16)
 
 Note that if you activate either `CPU model offload` or `Sequential CPU offload`, they will deactivate and ignore Model Shuffling.  
@@ -64,10 +64,9 @@ This option significantly reduces VRAM requirements at the expense of inference 
 
 Alternatively, you can enable the following checkbox in the `Settings` tab on the `Diffusers settings` page:
 
-- Model CPU Offload (`--medvram`)
-- VAE slicing (recommended)
-- Attention slicing (recommended)
-
+* Model CPU Offload (`--medvram`)
+* VAE slicing (recommended)
+* Attention slicing (recommended)
 
 ![image](https://github.com/vladmandic/automatic/assets/108482020/7a97aa7d-665f-4c95-841a-76aa02a0a87a)
 
@@ -95,10 +94,12 @@ We look forward to seeing how large your batches can get, do let us know on the 
 you continue down this guide and configure your SD.Next with the Fixed FP16 VAE!
 
 ## Fixed FP16 VAE
+
 It is currently recommended to use a **Fixed FP16 VAE** rather than the ones built into the SD-XL base and refiner for  
 significant reductions in VRAM (from 6GB of VRAM to <1GB VRAM) and a doubling of VAE processing speed.
 
-Below are the instructions for installation and use.
+Below are the instructions for installation and use:
+
 - Create a folder named `sdxl-vae-fp16-fix`
 - [Download VAE config file](https://huggingface.co/madebyollin/sdxl-vae-fp16-fix/blob/main/config.json) to that folder
 - [Download Fixed FP16 VAE](https://huggingface.co/madebyollin/sdxl-vae-fp16-fix/blob/main/diffusion_pytorch_model.safetensors) to that folder

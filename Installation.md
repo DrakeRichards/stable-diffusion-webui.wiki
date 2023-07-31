@@ -4,12 +4,13 @@ Nvidia Graphics Card Note:
 
 - Please note that if you are using an Nvidia graphics card in Windows 10/11, ensure that your driver version is [optimal for Stable Diffusion](https://github.com/vladmandic/automatic/discussions/1285)  
   If needed (recommended), roll back to the last 531 version by downloading it from this link: [Download Nvidia Driver 531.79](https://www.nvidia.com/download/driverResults.aspx/204772/en-us/).
+
 ## General Installation
 
 1. Clone SD.Next:
 
     - Clone the repository by running `git clone https://github.com/vladmandic/automatic <optional directory name>` in your desired location.
-    - Navigate into the cloned directory. 
+    - Navigate into the cloned directory.
     - DirectML/AMD owners on Windows should additionally start with `--use-directml`
     - ROCm/Linux users can optionally start with `--use-rocm` if your setup is not autodetected.
     - Intel OneAPI XPU users should start with `--use-ipex`
@@ -30,6 +31,7 @@ Nvidia Graphics Card Note:
     - Apply the settings, which will also apply some defaults from built-in extensions, then hit Restart Server.
 
 ## Installing SDXL
+
 To use SDXL with SD.Next, all you need to do is download these two files into your models folder.  
 [SD-XL Base](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/sd_xl_base_1.0.safetensors)  
 [SD-XL Refiner](https://huggingface.co/stabilityai/stable-diffusion-xl-refiner-1.0/blob/main/sd_xl_refiner_1.0.safetensors)  

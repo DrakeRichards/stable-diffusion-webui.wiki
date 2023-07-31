@@ -47,7 +47,7 @@ Notes:
   Better photo-realistic results, but prompts require far more complexity to guide it  
 - Official commercial product via **Stability.AI DreamStudio** <https://beta.dreamstudio.ai/dream>  
 
-## Promising but not Available:
+## Promising but not Available
 
 ### nVidia eDiff-I  
 
