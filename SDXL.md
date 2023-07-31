@@ -1,0 +1,1 @@
+computer game room, black room, color lighting
