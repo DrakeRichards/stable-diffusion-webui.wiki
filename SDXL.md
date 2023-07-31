@@ -127,9 +127,9 @@ If `refiner start` is set to any other value, then handover mode is used:
 * Base model runs from `0%` -> `refiner_start%` and actual number of steps used will be lower than specified number of steps.  
   Exact number is calculated internally and roughy correlates to `refiner start` x `steps`, but not exactly.
 * Refiner model runs from `refiner_start%` -> `100%` and actual number of steps used will be lower than specified number of secondary steps.  
-  Exact number is calculated internally and roughy correlates to `refiner start` x `secondary steps`, but not exactly
+  Exact number is calculated internally and roughly correlates to `refiner start` x `secondary steps`, but not exactly
 
 In this mode, using different number of steps for primary and secondary pass is allowed, but may result in unexpected results as base and refiner operations will not be perferctly aligned.
 
-Note on steps vs timesteps. In all workflows (even with original backend and SD 1.5 models), steps do not refer directly do operations internally executed. Steps are used to calcuate actual values at which operations will be executed. For example, steps=6 roughty means execute denoising at 0% -> 20%  -> 40%  -> 60%  -> 80%  -> 100%.
+Note on steps vs timesteps. In all workflows (even with original backend and SD 1.5 models), steps do not refer directly do operations internally executed. Steps are used to calcuate actual values at which operations will be executed. For example, steps=6 roughtly means execute denoising at 0% -> 20%  -> 40%  -> 60%  -> 80%  -> 100%.
 For that reason, specifying steps above 99 is meaningless.
