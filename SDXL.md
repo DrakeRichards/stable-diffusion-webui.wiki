@@ -80,7 +80,7 @@ and cannot be used together with `--lowvram/Sequential CPU offload`
 
 ### Option 3: LOWVRAM
 
-If your GPU has as low as 4GB of VRAM, start your SD.Next session with `--lowvram` as a command line argument to **vastly** reduce  
+If your GPU has as low as 2GB of VRAM, start your SD.Next session with `--lowvram` as a command line argument to **vastly** reduce  
 VRAM requirements at the cost of even more inference speed. This is essentially the `Enable Sequential CPU offload` setting.
 
 ![image](https://github.com/vladmandic/automatic/assets/108482020/01dc8421-eb31-4f21-9886-baa04cbda91f)
