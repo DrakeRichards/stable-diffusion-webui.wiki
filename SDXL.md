@@ -27,36 +27,68 @@ at the top of your screen should look like this (assuming you were using SDXL):
 * Next select the sd_xl_base_1.0.safetensors file from the Checkpoint dropdown.
 * (optional) Finally select the sd_xl_refiner_1.0.safetensors file from the Refiner dropdown.
 
-## MEDVRAM and LOWVRAM
+## VRAM Optimization
 
-If you have a GPU with 10GB or less, or simply desire to create much larger batches of SD-XL images than is normally  
-possible with any amount of VRAM, you have two options now:
+There are now 3 methods of memory optimization with the Diffusers backend, and consequently SDXL: Model Shuffle, Medvram, and Lowvram.
+Choose one based on your GPU, VRAM, and how large you want your batches to be.
+**Note: VAE Tiling can be enabled to save additional VRAM if necessary, but it is recommended to keep VAE Slicing and Attention slicing on at all times, they save large amounts of memory and the performance reduction is worth it.**
 
-### MEDVRAM
+### Option 1: Model Shuffle
 
-Simply start your SD.Next session with `--medvram` as a command line argument to **greatly** reduce VRAM requirements  
-at the cost of inference speed.  
+"Model Shuffle" is a memory optimization feature that dynamically moves different parts of the model between the GPU and CPU to  
+efficiently utilize VRAM. This is enabled when the following 3 options are Enabled in the Diffusers settings page:
 
-Optionally, if you did not start with `--medvram` you may also go into the `Settings` tab to the `Diffusers settings` page  
-and enable these three checkboxes:  
+- Move the base model to CPU when using the refiner.
+- Move the refiner model to CPU when not in use.
+- Move the UNet to CPU during VAE decoding.
 
+To use `Model Shuffling` do not have `--medvram` or `--lowvram` active, then use the following settings:
+
+![image](https://github.com/vladmandic/automatic/assets/108482020/ccc9c43b-fa69-4a53-b55f-607d67b74ed5)
+
+The important parts are these 3 checkboxes:
+ 
 ![image](https://github.com/vladmandic/automatic/assets/108482020/d01c06bb-573f-417e-b909-a4f0833c8e16)
 
-Be aware that you may not use `Enable Sequential CPU offload` while using `--medvram` or having those  `Move To` options  
-active, as the `Move To` options essentially are `--medvram`, and they are mutually exclusive.
+Note that if you activate either `CPU model offload` or `Sequential CPU offload`, they will deactivate and ignore Model Shuffling.
+**VRAM Usage**: "Model Shuffle" will work in 8 GB of VRAM.
 
-### LOWVRAM
+### Option 2: MEDVRAM
 
-If your GPU has 8GB or less, start your SD.Next session with `--lowvram` as a command line argument to **vastly** reduce  
+If you have a GPU with 6GB VRAM or require larger batches of SD-XL images without VRAM constraints, you can use the `--medvram` command line argument. This option significantly reduces VRAM requirements at the expense of inference speed. 
+**Note: Until some upstream fixes go in, this will not work with DML, IPEX, or MAC.**
+
+Alternatively, you can enable the following checkbox in the `Settings` tab on the `Diffusers settings` page:
+
+- Model CPU Offload (`--medvram`)
+- VAE slicing (recommended)
+- Attention slicing (recommended)
+
+
+![image](https://github.com/vladmandic/automatic/assets/108482020/7a97aa7d-665f-4c95-841a-76aa02a0a87a)
+
+
+**VRAM Usage**: "Model CPU Offload" can work in 6 GB of VRAM.
+
+**Note**: `--medvram` supersedes the `Model Shuffle` option (e.g., Move base model, refiner model, UNet), and is mutually exclusive and cannot be used together with `--lowvram/Sequential CPU offload`
+
+
+### Option 3: LOWVRAM
+
+If your GPU has as low as 4GB of VRAM, start your SD.Next session with `--lowvram` as a command line argument to **vastly** reduce  
 VRAM requirements at the cost of even more inference speed. This is essentially the `Enable Sequential CPU offload` setting.
-  
-It may not be used with any of the `Move To` options, however it doesn't need them. 
 
-Using this setting, your generations will take even longer, but you will be able to do *ridiculously* large batches of SD-XL  
+![image](https://github.com/vladmandic/automatic/assets/108482020/01dc8421-eb31-4f21-9886-baa04cbda91f)
+
+Note: VAE slicing, VAE tiling, and Attention slicing are all enabled by `--lowvram` regardless of the checkboxes.
+
+Using this setting with a GPU that has higher VRAM, your generations will take even longer, but you will be able to do *ridiculously* large batches of SD-XL  
 images, up to and including 24 on a 12GB GPU.
 
+
+
 We look forward to seeing how large your batches can get, do let us know on the Discord server, and we **HIGHLY RECOMMEND** that  
-you continue down this guide and configure your SD.Next with the Fixed FP6 VAE!
+you continue down this guide and configure your SD.Next with the Fixed FP16 VAE!
 
 ## Fixed FP16 VAE
 It is currently recommended to use a **Fixed FP16 VAE** rather than the ones built into the SD-XL base and refiner for  
