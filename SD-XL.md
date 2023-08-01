@@ -89,6 +89,8 @@ Note: VAE slicing, VAE tiling, and Attention slicing are all enabled by `--lowvr
 Using this setting with a GPU that has higher VRAM, your generations will take even longer, but you will be able to do *ridiculously* large  
 batches of SD-XL images, up to and including 24 on a 12GB GPU.
 
+**Note: Until some upstream fixes go in, this will not work with SDXL LoRA's and SD 1.5.**
+
 
 We look forward to seeing how large your batches can get, do let us know on the Discord server, and we **HIGHLY RECOMMEND** that  
 you continue down this guide and configure your SD.Next with the Fixed FP16 VAE!
