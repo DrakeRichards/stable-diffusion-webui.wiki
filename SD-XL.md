@@ -60,7 +60,7 @@ Note that if you activate either `CPU model offload` or `Sequential CPU offload`
 If you have a GPU with 6GB VRAM or require larger batches of SD-XL images without VRAM constraints, you can use the `--medvram` command line argument.  
 This option significantly reduces VRAM requirements at the expense of inference speed.  
 **Cannot be used with `--lowvram/Sequential CPU offloading`**  
-**Note: Until some upstream fixes go in, this will not work with DML, IPEX, or MAC.**
+**Note: Until some upstream fixes go in, this will not work with DML or MAC.**
 
 Alternatively, you can enable the following checkbox in the `Settings` tab on the `Diffusers settings` page:
 
