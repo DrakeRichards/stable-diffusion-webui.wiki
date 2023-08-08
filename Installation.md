@@ -36,7 +36,7 @@ To use SDXL with SD.Next, all you need to do is download these two files into yo
 [SD-XL Base](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/sd_xl_base_1.0.safetensors)  
 [SD-XL Refiner](https://huggingface.co/stabilityai/stable-diffusion-xl-refiner-1.0/blob/main/sd_xl_refiner_1.0.safetensors)  
 
-[More detailed instructions for installation and use here.](https://github.com/vladmandic/automatic/wiki/SDXL)
+[More detailed instructions for installation and use here.](https://github.com/vladmandic/automatic/wiki/SD-XL)
 
 ## Install Python and Git
 
