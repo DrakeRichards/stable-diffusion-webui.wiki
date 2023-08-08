@@ -32,8 +32,10 @@ at the top of your screen should look like this (assuming you were using SDXL):
 There are now 3 methods of memory optimization with the Diffusers backend, and consequently SDXL: Model Shuffle, Medvram, and Lowvram.  
 Choose one based on your GPU, VRAM, and how large you want your batches to be.
 
-**Note: VAE Tiling can be enabled to save additional VRAM if necessary, but it is recommended to keep VAE Slicing and Attention slicing  
-on at all times, they save large amounts of memory and the performance reduction is worth it.**
+**Note: `VAE Tiling` can be enabled to save additional VRAM if necessary, but it is recommended to use `VAE Slicing` if you do not have  
+abundant VRAM.**  
+**`Enable attention slicing`** should generally not be used, as the performance impact is significant. If you have it enabled, disable it.
+
 
 ### Option 1: Model Shuffle
 
@@ -66,7 +68,7 @@ Alternatively, you can enable the following checkbox in the `Settings` tab on th
 
 * Model CPU Offload (`--medvram`)
 * VAE slicing (recommended)
-* Attention slicing (recommended)
+* Attention slicing (NOT recommended)
 
 ![image](https://github.com/vladmandic/automatic/assets/108482020/7a97aa7d-665f-4c95-841a-76aa02a0a87a)
 
