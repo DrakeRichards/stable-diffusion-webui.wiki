@@ -20,13 +20,6 @@ at the top of your screen should look like this (assuming you were using SDXL):
 
 ![image](https://github.com/vladmandic/automatic/assets/108482020/82b78692-47e8-4604-bf66-df0d90409d65)
 
-## Using SD-XL
-
-* To use SD-XL, first SD.Next needs to be in Diffusers mode, not Original, select it from the Backend radio buttons.
-* Then select Stable Diffusion XL from the Pipeline dropdown.
-* Next select the sd_xl_base_1.0.safetensors file from the Checkpoint dropdown.
-* (optional) Finally select the sd_xl_refiner_1.0.safetensors file from the Refiner dropdown.
-
 ## VRAM Optimization
 
 There are now 3 methods of memory optimization with the Diffusers backend, and consequently SDXL: Model Shuffle, Medvram, and Lowvram.  
@@ -48,11 +41,11 @@ efficiently utilize VRAM. This is enabled when the following 3 options are Enabl
 
 To use `Model Shuffling` do not have `--medvram` or `--lowvram` active, then use the following settings:
 
-![image](https://github.com/vladmandic/automatic/assets/108482020/ccc9c43b-fa69-4a53-b55f-607d67b74ed5)
+![image](https://github.com/vladmandic/automatic/assets/108482020/cfe8daed-ec4d-4bb2-bc50-ec72a38e8c66)
 
-The important parts are these 3 checkboxes:
 
-![image](https://github.com/vladmandic/automatic/assets/108482020/d01c06bb-573f-417e-b909-a4f0833c8e16)
+The important parts are the 3 Move checkboxes.
+
 
 Note that if you activate either `CPU model offload` or `Sequential CPU offload`, they will deactivate and ignore Model Shuffling.  
 **VRAM Usage**: "Model Shuffle" will work in 8 GB of VRAM.
@@ -64,13 +57,13 @@ This option significantly reduces VRAM requirements at the expense of inference 
 **Cannot be used with `--lowvram/Sequential CPU offloading`**  
 **Note: Until some upstream fixes go in, this will not work with DML or MAC.**
 
-Alternatively, you can enable the following checkbox in the `Settings` tab on the `Diffusers settings` page:
+Alternatively, you can enable the `Enable model CPU offload` checkbox in the `Settings` tab on the `Diffusers settings` page:
 
-* Model CPU Offload (`--medvram`)
+* Model CPU Offload (same as `--medvram`)
 * VAE slicing (recommended)
-* Attention slicing (NOT recommended)
+* Attention slicing is NOT recommended.
 
-![image](https://github.com/vladmandic/automatic/assets/108482020/7a97aa7d-665f-4c95-841a-76aa02a0a87a)
+![image](https://github.com/vladmandic/automatic/assets/108482020/9b33541c-d4c4-453f-a939-684b480f06a5)
 
 
 **VRAM Usage**: "Model CPU Offload" can work in 6 GB of VRAM.
@@ -84,7 +77,7 @@ and cannot be used together with `--lowvram/Sequential CPU offload`
 If your GPU has as low as 2GB of VRAM, start your SD.Next session with `--lowvram` as a command line argument to **vastly** reduce  
 VRAM requirements at the cost of even more inference speed. This is essentially the `Enable Sequential CPU offload` setting.
 
-![image](https://github.com/vladmandic/automatic/assets/108482020/01dc8421-eb31-4f21-9886-baa04cbda91f)
+![image](https://github.com/vladmandic/automatic/assets/108482020/ff56b38e-7aaf-4a04-92db-087aa3ebc63e)
 
 Note: VAE slicing, VAE tiling, and Attention slicing are all enabled by `--lowvram` regardless of the checkboxes.
 
@@ -104,16 +97,23 @@ significant reductions in VRAM (from 6GB of VRAM to <1GB VRAM) and a doubling of
 
 Below are the instructions for installation and use:
 
-- Create a folder named `sdxl-vae-fp16-fix`
-- [Download VAE config file](https://huggingface.co/madebyollin/sdxl-vae-fp16-fix/blob/main/config.json) to that folder
-- [Download Fixed FP16 VAE](https://huggingface.co/madebyollin/sdxl-vae-fp16-fix/blob/main/diffusion_pytorch_model.safetensors) to that folder
-- Rename `diffusion_pytorch_model.safetensors` to `diffusion_pytorch_model.fp16.safetensors`
-- Move the `sdxl-vae-fp16-fix` folder into the `automatic/models/VAE` (or your custom location) folder, if the `VAE` folder does not exist, create it.
-- In your `Settings` tab, go to `Diffusers settings` and set `VAE Upcasting` to `False` and hit Apply.
-- Select the `sdxl-vae-fp16-fix VAE` and hit `Restart server` or simply `Reload Checkpoint` to reload the model.
+- [Download VAE config file](https://huggingface.co/madebyollin/sdxl-vae-fp16-fix/tree/main) to your VAE folder.  
+![image](https://github.com/vladmandic/automatic/assets/108482020/3e1fe344-9e3a-41f9-a745-da4efe6fde4a)
+
+- [Download Fixed FP16 VAE](https://huggingface.co/madebyollin/sdxl-vae-fp16-fix/blob/main/diffusion_pytorch_model.safetensors) to your VAE folder.
+- In your `Settings` tab, go to `Diffusers settings` and set `VAE Upcasting` to `False`, set `Diffusers loading variant` to `fp16`, and hit Apply.  
+![image](https://github.com/vladmandic/automatic/assets/108482020/6977f8b6-13c1-4827-ba12-f1f317d9e6c5)
+
+- Select the your VAE simply `Reload Checkpoint` to reload the model or  hit `Restart server`.
 
 You should be good to go, Enjoy the huge performance boost!
 
+## Using SD-XL
+
+* To use SD-XL, first SD.Next needs to be in Diffusers mode, not Original, select it from the Backend radio buttons.
+* Then select Stable Diffusion XL from the Pipeline dropdown.
+* Next select the sd_xl_base_1.0.safetensors file from the Checkpoint dropdown.
+* (optional) Finally select the sd_xl_refiner_1.0.safetensors file from the Refiner dropdown.  
 
 ## Using SD-XL Refiner
 
