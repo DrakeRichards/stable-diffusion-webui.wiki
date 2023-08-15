@@ -1,6 +1,4 @@
-# metadata
-
-## save to metadata
+## Save to metadata
 
 Notes:  
 
@@ -28,9 +26,17 @@ List of all fields saved to metadata:
 - **lora**: `extra_generation_params`  
   Lora hashes  
 
-## apply from metadata: `ui.py`
+## Load from metadata  
 
-List of all fields applied to UI from metadata:  
+*Internal dev notes*
 
-- **txt2img_paste_fields**: *TBD*
-- **img2img_paste_fields**: *TBD*
+### Settings apply from metadata
+
+- `generation_parameters_copypaste.py`  
+  **infotext_to_setting_name_mapping**
+
+### UI apply from metadata
+
+- `ui.py`  
+  **txt2img_paste_fields**  
+  **img2img_paste_fields**  
