@@ -41,7 +41,7 @@ Update your kernel to at least Linux 6.2 if you are on older Ubuntu builds.
 Note: Updating kernel is not neccesary for WSL.
 
 
-Then add the necessary package lists for Intel OneAPI BaseKit:
+Then add the package lists for Intel OneAPI:
 
 ```
 sudo apt-get install -y gpg-agent wget
