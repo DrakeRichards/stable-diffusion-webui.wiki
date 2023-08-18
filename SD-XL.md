@@ -95,14 +95,9 @@ significant reductions in VRAM (from 6GB of VRAM to <1GB VRAM) and a doubling of
 
 Below are the instructions for installation and use:
 
-- [Download VAE config file](https://huggingface.co/madebyollin/sdxl-vae-fp16-fix/tree/main) to your VAE folder.  
-![image](https://github.com/vladmandic/automatic/assets/108482020/3e1fe344-9e3a-41f9-a745-da4efe6fde4a)
-
-- [Download Fixed FP16 VAE](https://huggingface.co/madebyollin/sdxl-vae-fp16-fix/blob/main/diffusion_pytorch_model.safetensors) to your VAE folder.
-- In your `Settings` tab, go to `Diffusers settings` and set `VAE Upcasting` to `False`, set `Diffusers loading variant` to `fp16`, and hit Apply.  
-![image](https://github.com/vladmandic/automatic/assets/108482020/6977f8b6-13c1-4827-ba12-f1f317d9e6c5)
-
-- Select the your VAE simply `Reload Checkpoint` to reload the model or  hit `Restart server`.
+- [Download Fixed FP16 VAE](https://huggingface.co/madebyollin/sdxl-vae-fp16-fix/blob/main/sdxl_vae.safetensors) to your VAE folder.
+- In your `Settings` tab, go to `Diffusers settings` and set `VAE Upcasting` to `False` and hit Apply.  
+- Select the your VAE and simply `Reload Checkpoint` to reload the model or  hit `Restart server`.
 
 You should be good to go, Enjoy the huge performance boost!
 
