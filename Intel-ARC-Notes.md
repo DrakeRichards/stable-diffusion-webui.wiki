@@ -60,11 +60,11 @@ sudo apt-get install intel-opencl-icd intel-level-zero-gpu level-zero intel-medi
 
 
 ### Arch Linux
-Install `git unzip python-pip python-virtualenv numactl intel-media-driver intel-oneapi-basekit intel-compute-runtime intel-graphics-compiler intel-opencl-clang` from the official package lists and install `python310` from AUR.
+Install `git unzip python-pip python-virtualenv intel-media-driver intel-oneapi-basekit intel-compute-runtime intel-graphics-compiler intel-opencl-clang` from the official package lists and install `python310` from AUR.
 
 You can use Yay to install all of them at once:
 ```
-yay -S python310 git unzip python-pip python-virtualenv numactl intel-media-driver intel-oneapi-basekit intel-compute-runtime intel-graphics-compiler intel-opencl-clang
+yay -S python310 git unzip python-pip python-virtualenv intel-media-driver intel-oneapi-basekit intel-compute-runtime intel-graphics-compiler intel-opencl-clang
 ```
 
 
