@@ -1,5 +1,5 @@
 # Performance Notes
-## Backend:
+## Backend
 Diffusers backend is faster, uses less VRAM and more stable than the Original backend.
 
 If you don't use extensions that is only compatible with the Original backend, use Diffusers.
