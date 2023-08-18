@@ -87,7 +87,7 @@ Note: Add `python_cmd="python3.10"` to the start if you are using Arch Linux.
 ```
 ./webui.sh --use-ipex
 ```
-Note: It will install the necessary libraries at the first run so it can take 5-10 minutes depending on your internet.
+Note: It will install the necessary libraries at the first run so it will take a while depending on your internet.
 
 
 ## Errors with ipexrun
