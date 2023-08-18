@@ -55,7 +55,7 @@ sudo apt update && sudo apt upgrade -y
 
 Then install the necessary packages:
 ```
-sudo apt-get install intel-opencl-icd intel-level-zero-gpu level-zero intel-media-va-driver-non-free libmfx1 libgl-dev intel-oneapi-compiler-dpcpp-cpp intel-oneapi-mkl numactl python3-pip python3-venv git unzip liblzma-dev libgoogle-perftools-dev
+sudo apt-get install intel-opencl-icd intel-level-zero-gpu level-zero intel-media-va-driver-non-free libmfx1 libgl-dev intel-oneapi-compiler-dpcpp-cpp intel-oneapi-mkl python3-pip python3-venv git unzip liblzma-dev libgoogle-perftools-dev
 ```
 
 
