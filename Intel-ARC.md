@@ -1,4 +1,4 @@
-# Intel ARC Notes
+# Notes
 ## Backend
 Diffusers backend is faster, uses less VRAM and more stable than the Original backend.
 
