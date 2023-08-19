@@ -1,4 +1,4 @@
-# Performance Notes
+# Intel ARC Notes
 ## Backend
 Diffusers backend is faster, uses less VRAM and more stable than the Original backend.
 
@@ -6,9 +6,9 @@ If you don't use extensions that is only compatible with the Original backend, u
 
 
 ## Data Types
-**FP16:** FP16 is faster on the Diffusers backend.
+BF16 is faster on the Original backend.
 
-**BF16:** BF16 is faster on the Original backend.
+FP16 and BF16 has really similar performance on the Diffusers backend.
 
 
 ## Extreme Resolutions
@@ -17,6 +17,12 @@ Use Diffusers Backend and enable Attention Slicing from Diffusers Settings if yo
 Enabling Attention Slicing will have %5 impact on performance.
 
 Also enable VAE Tiling and enable Model Move options if you don't want to run out of VRAM.
+
+
+## Errors with ipexrun
+If you get random errors at the startup, it's probably from ipexrun.
+
+Start the WebUI without `--use-ipex` to disable ipexrun.
 
 
 # Linux and WSL Installation
@@ -88,9 +94,3 @@ Note: Add `python_cmd="python3.10"` to the start if you are using Arch Linux.
 ./webui.sh --use-ipex
 ```
 Note: It will install the necessary libraries at the first run so it will take a while depending on your internet.
-
-
-## Errors with ipexrun
-If you get random errors at the startup, it's probably from ipexrun.
-
-Start the WebUI without `--use-ipex` to disable ipexrun.
