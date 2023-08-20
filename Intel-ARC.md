@@ -25,6 +25,11 @@ If you get random errors at the startup, it's probably from ipexrun.
 Start the WebUI without `--use-ipex` to disable ipexrun.
 
 
+# Docker Image
+You can use a docker image if you don't want to manually install everything:
+
+https://blog.nuullll.com/ipex-sd-docker-for-arc-gpu/#/getting-started
+
 # Linux and WSL Installation
 ## Setup WSL on Windows
 Follow these instructions to setup Linux environment if you are on Windows, then continue with Ubuntu instructions.
