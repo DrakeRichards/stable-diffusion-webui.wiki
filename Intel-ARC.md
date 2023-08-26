@@ -14,8 +14,6 @@ FP16 and BF16 has really similar performance on the Diffusers backend.
 ## Extreme Resolutions
 Use Diffusers Backend and enable Attention Slicing from Diffusers Settings if you want to go beyond 2032x2032.
 
-Also enable VAE Tiling and enable Model Move options if you don't want to run out of VRAM.
-
 
 ## Errors with ipexrun
 If you get random errors at the startup, it's probably from ipexrun.
