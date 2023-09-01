@@ -25,7 +25,7 @@ Choose one based on your GPU, VRAM, and how large you want your batches to be.
 
 **Note: `VAE Tiling` can be enabled to save additional VRAM if necessary, but it is recommended to use `VAE Slicing` if you do not have  
 abundant VRAM.**  
-**`Enable attention slicing`** should generally not be used, as the performance impact is significant. If you have it enabled, disable it.
+**`Enable attention slicing`** should generally not be used, as the performance impact is significant.
 
 
 ### Option 1: Model Shuffle
