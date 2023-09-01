@@ -114,24 +114,23 @@ To use **refiner**, it first needs to be loaded and then it can be enabled using
 Note that use of **refiner** is not necessary as **base** model can produce very good results on its own.
 
 Refiner can be used in two-modes: as in traditional workflow or with early handover from base to refiner.  
-In either case, refiner will use calculated number of steps based on `secondary steps`, but not use those values as-is.
+In either case, refiner will use calculated number of steps based on `Refiner steps`.
 
 If `denoise start` is set to `0` or `1`, then traditional workflow is used:
 
-* Base model runs from `0` -> `100%` using number of steps specified
-* Refiner model runs from `0` -> `100%` using number of calculated steps  
-  Number of steps is roughly based on number of steps specified in `secondary steps` x `denoising strength`
+* Base model runs from `0` -> `100%` using Sampling steps.
+* Refiner model runs from `0` -> `100%` using Refiner steps.
 
 However, in this mode, refiner may not produce much better result and will likely only smoothen the image as base model already reached 100% and there is insufficient remaining noise for refiner to do anything else.
 
 If `refiner start` is set to any other value, then handover mode is used:
 
-* Base model runs from `0%` -> `denoise_start%` and actual number of steps used will be lower than specified number of steps.  
-  Exact number is calculated internally and roughly correlates to `denoise start` x `steps`, but not exactly.
-* Refiner model runs from `denoise_start%` -> `100%` and actual number of steps used will be lower than specified number of secondary steps.  
-  Exact number is calculated internally and roughly correlates to `denoise start` x `secondary steps`, but not exactly
+* Base model runs from `0%` -> `denoise_start%`    
+  Exact number is calculated internally to be Sampling steps.
+* Refiner model runs from `denoise_start%` -> `100%`    
+  Exact number is calculated internally to be Refiner steps.
 
-In this mode, using different number of steps for primary and secondary pass is allowed, but may result in unexpected results as base and refiner operations will not be perfectly aligned.
+In this mode, using different ratio of steps for primary and refiner is allowed, but may result in unexpected results as base and refiner operations will not be perfectly aligned.
 
 Note on steps vs timesteps. In all workflows (even with original backend and SD 1.5 models), steps do not refer directly do operations internally executed. Steps are used to calculate actual values at which operations will be executed. For example, steps=6 roughly means execute denoising at 0% -> 20%  -> 40%  -> 60%  -> 80%  -> 100%.
 For that reason, specifying steps above 99 is meaningless.
