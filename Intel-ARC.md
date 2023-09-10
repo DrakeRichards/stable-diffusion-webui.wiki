@@ -67,11 +67,9 @@ sudo apt-get install intel-opencl-icd intel-level-zero-gpu level-zero intel-medi
 
 
 ### Arch Linux
-Install `git unzip python-pip python-virtualenv jemalloc intel-media-driver intel-oneapi-basekit intel-compute-runtime intel-graphics-compiler intel-opencl-clang` from the official package lists and install `python310` from AUR.
-
-You can use Yay to install all of them at once:
+Install the necessary packages for Arch Linux:
 ```
-yay -S python310 git unzip python-pip python-virtualenv jemalloc intel-media-driver intel-oneapi-basekit intel-compute-runtime intel-graphics-compiler intel-opencl-clang
+pacman -S git unzip python-pip python-virtualenv jemalloc intel-media-driver intel-oneapi-basekit intel-compute-runtime intel-graphics-compiler intel-opencl-clang
 ```
 
 
@@ -90,7 +88,6 @@ cd automatic
 
 Then start WebUI with this command:
 
-Note: Add `python_cmd="python3.10"` to the start if you are using Arch Linux.
 ```
 ./webui.sh --use-ipex
 ```
