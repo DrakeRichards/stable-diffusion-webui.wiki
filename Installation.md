@@ -3,7 +3,9 @@ Prerequisites: [Install Python and Git](#install-python-and-git)
 Nvidia Graphics Card Note:
 
 - Please note that if you are using an Nvidia graphics card in Windows 10/11, ensure that your driver version is [optimal for Stable Diffusion](https://github.com/vladmandic/automatic/discussions/1285)  
-  If needed (recommended), roll back to the last 531 version by downloading it from this link: [Download Nvidia Driver 531.79](https://www.nvidia.com/download/driverResults.aspx/204772/en-us/).
+  If needed (highly recommended), roll back to the last 531 version by downloading it from these links:  
+[Download Desktop nVidia GeForce Driver 531.79](https://www.nvidia.com/download/driverResults.aspx/204771/en-us/)  
+[Download Notebook nVidia GeForce Driver 531.79](https://www.nvidia.com/download/driverResults.aspx/204772/en-us/)
 
 ## General Installation
 
