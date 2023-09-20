@@ -418,7 +418,7 @@
   {"id":"","label":"Path to directory with ESRGAN model file(s)","localized":"","hint":""},
   {"id":"","label":"Path to directory with BSRGAN model file(s)","localized":"","hint":""},
   {"id":"","label":"Path to directory with RealESRGAN model file(s)","localized":"","hint":""},
-  {"id":"","label":"Path to directory with ScuNET model file(s)","localized":"","hint":""},
+  {"id":"","label":"Path to directory with SCUNet model file(s)","localized":"","hint":""},
   {"id":"","label":"Path to directory with SwinIR model file(s)","localized":"","hint":""},
   {"id":"","label":"Path to directory with LDSR model file(s)","localized":"","hint":""},
   {"id":"","label":"Path to directory with CLIP model file(s)","localized":"","hint":""},
