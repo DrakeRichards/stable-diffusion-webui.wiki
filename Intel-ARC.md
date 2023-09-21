@@ -1,19 +1,9 @@
 # Notes
-## Backend
-Diffusers backend is faster, uses less VRAM and more stable than the Original backend.
-
-If you don't use extensions that is only compatible with the Original backend, use Diffusers.
-
 
 ## Data Types
 BF16 is faster on the Original backend.
 
 FP16 and BF16 has really similar performance on the Diffusers backend.
-
-
-## Extreme Resolutions
-Use Diffusers Backend and enable Attention Slicing from Diffusers Settings if you want to go beyond 2032x2032.
-
 
 ## Errors with ipexrun
 If you get random errors at the startup, it's probably from ipexrun.
