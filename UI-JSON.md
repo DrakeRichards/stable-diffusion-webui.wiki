@@ -122,7 +122,7 @@
   {"id":"","label":"Apply changes & restart server","localized":"","hint":"Apply all changes and restart server"},
   {"id":"","label":"install","localized":"","hint":"install this extension"},
   {"id":"","label":"uninstall","localized":"","hint":"uninstall this extension"},
-  {"id":"","label":"UI Config","localized":"","hint":"Review and set current values as default values for the user interface"},
+  {"id":"","label":"User interface","localized":"","hint":"Review and set current values as default values for the user interface"},
   {"id":"","label":"View changes","localized":"","hint":"Review changes between default user interface values and current values"},
   {"id":"","label":"Set new defaults","localized":"","hint":"Set current values as default values for the user interface"},
   {"id":"","label":"Benchmark","localized":"","hint":"Run benchmarks"},
