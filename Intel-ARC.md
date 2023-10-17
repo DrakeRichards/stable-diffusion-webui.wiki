@@ -102,8 +102,6 @@ cd automatic
 ```
 
 Then start WebUI with this command:
-
-Linux:
 ```
 ./webui.sh --use-ipex
 ```
