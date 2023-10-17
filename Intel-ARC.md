@@ -26,7 +26,7 @@ Start the WebUI without `--use-ipex` to disable ipexrun.
 
 
 ## Using SD.Next
-Install Stable Diffusion WebUI SD.Next from Github:
+Install SD.Next from Github:
 ```
 git clone https://github.com/vladmandic/automatic
 ```
@@ -91,7 +91,7 @@ pacman -S git unzip python-pip python-virtualenv jemalloc intel-media-driver int
 
 
 ## Using SD.Next
-Install Stable Diffusion WebUI SD.Next from Github:
+Install SD.Next from Github:
 ```
 git clone https://github.com/vladmandic/automatic
 ```
