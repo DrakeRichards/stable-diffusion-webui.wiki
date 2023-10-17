@@ -8,28 +8,50 @@ FP16 and BF16 has really similar performance on the Diffusers backend.
 ## Extreme Resolutions
 Use Diffusers Backend and enable Attention Slicing from Diffusers Settings if you want to go beyond 2048x2048.
 
-## Errors with ipexrun
+## Errors with iGPU:
+Disable your iGPU (if any, e.g. UHD or Iris Xe) in the device manager.
+
+## Errors with ipexrun on Linux
 If you get random errors at the startup, it's probably from ipexrun.
 
 Start the WebUI without `--use-ipex` to disable ipexrun.
 
 
+# Windows Installation
+## Preparations
+- Install `Intel GPU Driver` properly (**but not 4885 nor 4887**, see https://github.com/intel/intel-extension-for-pytorch/issues/442)
+- Install `git`.
+- **Install `python 3.10`** (Current IPEX wheels are built for python 3.10.)
+- Open CMD in a folder you want to install SDNext.
+
+
+## Using SD.Next
+Install Stable Diffusion WebUI SD.Next from Github:
+```
+git clone https://github.com/vladmandic/automatic
+```
+
+Then enter into the automatic folder:
+```
+cd automatic
+```
+
+Then start WebUI with this command:
+```
+.\webui.bat --use-ipex
+```
+
+Note: It will install the necessary libraries at the first run so it will take a while depending on your internet.
+
+
+
+
+# Linux and WSL Installation
+
 # Docker Image
 You can use a docker image if you don't want to manually install everything:
 
 https://blog.nuullll.com/ipex-sd-docker-for-arc-gpu/#/getting-started
-
-# Linux and WSL Installation
-## Setup WSL on Windows
-Follow these instructions to setup Linux environment if you are on Windows, then continue with Ubuntu instructions.
-
-* Enter "Windows features" in Windows search bar and select "Turn Windows features on or off".
-* Enable both "Virtual Machine Platform" and "Windows Subsystem for Linux" and click OK.
-* Restart your computer once update is complete.
-* Open PowerShell and execute `wsl --update`.
-* Download Ubuntu 22.04 from Windows Store.
-* Start Ubuntu 22.04 and finish user setup.
-
 
 
 ## Install Intel OneAPI and Compute Runtime
@@ -68,7 +90,7 @@ pacman -S git unzip python-pip python-virtualenv jemalloc intel-media-driver int
 
 
 
-## Using Stable Diffusion WebUI SD.Next
+## Using SD.Next
 Install Stable Diffusion WebUI SD.Next from Github:
 ```
 git clone https://github.com/vladmandic/automatic
@@ -81,7 +103,9 @@ cd automatic
 
 Then start WebUI with this command:
 
+Linux:
 ```
 ./webui.sh --use-ipex
 ```
+
 Note: It will install the necessary libraries at the first run so it will take a while depending on your internet.
