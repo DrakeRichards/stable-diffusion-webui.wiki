@@ -19,7 +19,7 @@ Using `--use-cpu openvino` cli argument with the WebUI will use the **CPU**.
 
 ## Hetero Device
 `OpenVINO use Hetero Device for single inference with multiple devices`    
- This option will parse every device available for OpenVINO and use `HETERO:Device0,Device1,Device2` and so on.    
+ This option will parse every device available for OpenVINO and use `HETERO:Device0,Device1,Device2,(...),CPU as a single device.    
 
 `OpenVINO remove CPU from Hetero Device` option will remove `CPU` from the available devices for OpenVINO.    
 `OpenVINO remove iGPU from Hetero Device` option will remove `GPU.0` from the available devices for OpenVINO.
