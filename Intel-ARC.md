@@ -9,7 +9,7 @@ FP16 and BF16 has really similar performance on the Diffusers backend.
 Use Diffusers Backend (and enable Attention Slicing with SDXL) from Diffusers Settings if you want to go beyond 2048x2048.
 
 ## Backend:
-Diffusers backend is %10-%25 faster than the original backend.
+Diffusers backend is 10%-25% faster than the original backend.
 
 ## Errors with iGPU:
 Disable your iGPU (if any, e.g. UHD or Iris Xe) in the device manager.
