@@ -73,11 +73,17 @@ Guide on YouTube:
 ## Performance
 
 prompt: a castle, best quality
+
 negative prompt: worst quality
+
 sampler: Euler
+
 sampling steps: 20
+
 device: RX 7900 XTX 24GB
+
 version: olive-ai(0.3.3) onnxruntime-directml(1.16.1) ROCm(5.6) torch(olive: 1.13.1, rocm: 2.1.0)
+
 model: runwayml/stable-diffusion-v1-5 (ROCm), lshqqytiger/stable-diffusion-v1-5-olive (Olive)
 
 Olive:
