@@ -1,3 +1,5 @@
+# DirectML
+
 SD.Next includes support for PyTorch-DirectML.
 
 ## How to
@@ -14,3 +16,46 @@ If you are familiar with Linux system, we recommend ROCm.
 
 ## FAQ
 
+
+
+# Olive (experimental support)
+
+Olive is an easy-to-use hardware-aware model optimization tool that composes industry-leading techniques across model compression, optimization, and compilation. (from [pypi](https://pypi.org/project/olive-ai/))
+
+Currently, SDXL is not supported.
+
+**This feature is EXPERIMENTAL. If you run this, your existing installation may be broken. Run it in a new installation or in a new virtual environment.**
+
+## How to
+
+You don't need to modify your commandline arguments.
+
+Go to `System` tab → `Diffusers Settings` and set `Diffusers pipeline` to `ONNX Stable Diffusion (Olive)`.
+
+### Optimize
+
+Model optimization occurs automatically before creation.
+
+Target models can be .safetensors, .ckpt, Diffusers and the optimization takes 5-10 minutes depending on your system.
+
+The optimized models are automatically cached and used later to create images of the same size (height and width).
+
+### Download optimized model
+
+If your system memory is not enough to optimize model
+
+Go to `Models` → `Huggingface` tab and download optimized model.
+
+There's [an optimized version](https://huggingface.co/lshqqytiger/stable-diffusion-v1-5-olive) of `runwayml/stable-diffusion-v1-5`.
+
+## Pros and Cons
+
+### Pros
+
+
+
+### Cons
+
+
+
+## FAQ
