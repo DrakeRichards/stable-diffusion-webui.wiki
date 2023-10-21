@@ -34,15 +34,15 @@ You don't need to modify your commandline arguments.
 
 Go to `System` tab → `Diffusers Settings` and set `Diffusers pipeline` to `ONNX Stable Diffusion (Olive)`.
 
-### Optimize
+### From checkpoint
 
-Model optimization occurs automatically before creation.
+Model optimization occurs automatically before generation.
 
 Target models can be .safetensors, .ckpt, Diffusers and the optimization takes 5-10 minutes depending on your system.
 
 The optimized models are automatically cached and used later to create images of the same size (height and width).
 
-### Download optimized model
+### From Huggingface
 
 If your system memory is not enough to optimize model
 
