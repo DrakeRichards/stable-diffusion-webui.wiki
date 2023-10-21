@@ -86,6 +86,8 @@ version: olive-ai(0.3.3) onnxruntime-directml(1.16.1) ROCm(5.6) torch(olive: 1.1
 
 model: runwayml/stable-diffusion-v1-5 (ROCm), lshqqytiger/stable-diffusion-v1-5-olive (Olive)
 
+precision: fp16
+
 token merging: Olive(0, not supported) ROCm(0.5)
 
 Olive:
