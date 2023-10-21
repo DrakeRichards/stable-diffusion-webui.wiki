@@ -44,7 +44,7 @@ The optimized models are automatically cached and used later to create images of
 
 ### From Huggingface
 
-If your system memory is not enough to optimize model
+If your system memory is not enough to optimize model or you don't want to waste your time to optimize the model yourself, you can download optimized model from Huggingface.
 
 Go to `Models` → `Huggingface` tab and download optimized model.
 
