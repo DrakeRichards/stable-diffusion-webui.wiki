@@ -34,6 +34,16 @@ You don't need to modify your commandline arguments.
 
 Go to `System` tab → `Diffusers Settings` and set `Diffusers pipeline` to `ONNX Stable Diffusion (Olive)`.
 
+Guide on YouTube:
+<div>
+  <a href="https://www.youtube.com/watch?v=FReigc88fss">
+    <img 
+      src="https://img.youtube.com/vi/FReigc88fss/0.jpg" 
+      alt="Guide" 
+      style="width:100%;">
+  </a>
+</div>
+
 ### From checkpoint
 
 Model optimization occurs automatically before generation.
@@ -49,6 +59,16 @@ If your system memory is not enough to optimize model or you don't want to waste
 Go to `Models` → `Huggingface` tab and download optimized model.
 
 There's [an optimized version](https://huggingface.co/lshqqytiger/stable-diffusion-v1-5-olive) of `runwayml/stable-diffusion-v1-5`.
+
+Guide on YouTube:
+<div>
+  <a href="https://www.youtube.com/watch?v=D5ST2o10ROA">
+    <img 
+      src="https://img.youtube.com/vi/D5ST2o10ROA/0.jpg" 
+      alt="Guide" 
+      style="width:100%;">
+  </a>
+</div>
 
 ## Pros and Cons
 
