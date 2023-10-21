@@ -36,7 +36,7 @@ Go to `System` tab → `Diffusers Settings` and set `Diffusers pipeline` to `ONN
 
 Guide on YouTube:
 <div>
-  <a href="https://www.youtube.com/watch?v=FReigc88fss">
+  <a href="https://www.youtube.com/watch?v=FReigc88fss" target="_blank">
     <img 
       src="https://img.youtube.com/vi/FReigc88fss/0.jpg" 
       alt="Guide" 
@@ -62,7 +62,7 @@ There's [an optimized version](https://huggingface.co/lshqqytiger/stable-diffusi
 
 Guide on YouTube:
 <div>
-  <a href="https://www.youtube.com/watch?v=D5ST2o10ROA">
+  <a href="https://www.youtube.com/watch?v=D5ST2o10ROA" target="_blank">
     <img 
       src="https://img.youtube.com/vi/D5ST2o10ROA/0.jpg" 
       alt="Guide" 
