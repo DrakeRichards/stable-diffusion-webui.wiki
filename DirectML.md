@@ -28,6 +28,8 @@ Currently, SDXL is not supported.
 
 ## How to
 
+You should switch branch to `olive`.
+
 You don't need to modify your commandline arguments.
 
 Go to `System` tab → `Diffusers Settings` and set `Diffusers pipeline` to `ONNX Stable Diffusion (Olive)`.
