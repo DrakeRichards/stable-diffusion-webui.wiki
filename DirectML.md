@@ -16,7 +16,9 @@ If you are familiar with Linux system, we recommend ROCm.
 
 ## FAQ
 
+### DirectML does not collect garbage memory.
 
+DirectML does not access graphics memory by indexing. Because DirectML's tensor implementation extends [OpaqueTensorImpl](https://github.com/pytorch/pytorch/blob/main/aten/src/ATen/OpaqueTensorImpl.h), we cannot access the actual storage of a tensor.
 
 # Olive (experimental support)
 
@@ -100,3 +102,10 @@ Guide on YouTube:
 - Some features are unavailable.
 
 ## FAQ
+
+### An error occurs at the begin of the generation process.
+
+Run this command and try again:
+```
+(venv) $ pip uninstall onnxruntime onnxruntime-directml -y
+```
