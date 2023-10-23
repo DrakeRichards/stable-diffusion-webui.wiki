@@ -72,23 +72,17 @@ Guide on YouTube:
 
 ## Performance
 
-prompt: a castle, best quality
-
-negative prompt: worst quality
-
-sampler: Euler
-
-sampling steps: 20
-
-device: RX 7900 XTX 24GB
-
-version: olive-ai(0.3.3) onnxruntime-directml(1.16.1) ROCm(5.6) torch(olive: 1.13.1, rocm: 2.1.0)
-
-model: runwayml/stable-diffusion-v1-5 (ROCm), lshqqytiger/stable-diffusion-v1-5-olive (Olive)
-
-precision: fp16
-
-token merging: Olive(0, not supported) ROCm(0.5)
+| Property         | Value                                                      |
+|------------------|------------------------------------------------------------|
+| Prompt           | a castle, best quality                                     |
+| Negative Prompt  | worst quality                                              |
+| Sampler          | Euler                                                      |
+| Sampling Steps   | 20                                                         |
+| Device           | RX 7900 XTX 24GB                                           |
+| Version          | olive-ai(0.3.3) onnxruntime-directml(1.16.1) ROCm(5.6) torch(olive: 1.13.1, rocm: 2.1.0) |
+| Model            | runwayml/stable-diffusion-v1-5 (ROCm), lshqqytiger/stable-diffusion-v1-5-olive (Olive) |
+| Precision        | fp16                                                       |
+| Token Merging    | Olive(0, not supported) ROCm(0.5)                         |
 
 Olive:
 
