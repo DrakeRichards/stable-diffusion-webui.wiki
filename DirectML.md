@@ -20,6 +20,18 @@ If you are familiar with Linux system, we recommend ROCm.
 
 PyTorch-DirectML does not access graphics memory by indexing. Because PyTorch-DirectML's tensor implementation extends [OpaqueTensorImpl](https://github.com/pytorch/pytorch/blob/main/aten/src/ATen/OpaqueTensorImpl.h), we cannot access the actual storage of a tensor.
 
+### An error occurs with no error message.
+
+If you met `RuntimeError` with no error message (or empty), please report us via GitHub issue or Discord.
+
+### It does not work properly with FP16.
+
+If it works with FP32, please report us via GitHub issue or Discord.
+
+### The terminal is suddenly frozen during generation.
+
+Please report us via GitHub issue or Discord.
+
 # Olive (experimental support)
 
 Olive is an easy-to-use hardware-aware model optimization tool that composes industry-leading techniques across model compression, optimization, and compilation. (from [pypi](https://pypi.org/project/olive-ai/))
