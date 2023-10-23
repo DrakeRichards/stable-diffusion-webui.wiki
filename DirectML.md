@@ -18,7 +18,7 @@ If you are familiar with Linux system, we recommend ROCm.
 
 ### DirectML does not collect garbage memory.
 
-DirectML does not access graphics memory by indexing. Because DirectML's tensor implementation extends [OpaqueTensorImpl](https://github.com/pytorch/pytorch/blob/main/aten/src/ATen/OpaqueTensorImpl.h), we cannot access the actual storage of a tensor.
+PyTorch-DirectML does not access graphics memory by indexing. Because PyTorch-DirectML's tensor implementation extends [OpaqueTensorImpl](https://github.com/pytorch/pytorch/blob/main/aten/src/ATen/OpaqueTensorImpl.h), we cannot access the actual storage of a tensor.
 
 # Olive (experimental support)
 
@@ -95,6 +95,8 @@ Guide on YouTube:
 ### Pros
 
 - The generation is faster than PyTorch-DirectML.
+- Uses less graphics memory than PyTorch-DirectML.
+- Uses graphics memory more efficiently than PyTorch-DirectML.
 
 ### Cons
 
