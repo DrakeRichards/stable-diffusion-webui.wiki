@@ -84,23 +84,19 @@ Guide on YouTube:
 | Precision        | fp16                                                       |
 | Token Merging    | Olive(0, not supported) ROCm(0.5)                         |
 
-Olive:
-
-![Olive](https://github.com/vladmandic/automatic/assets/39524005/b451e19d-3bd6-44ea-bead-426e4954e7dc)
-
-ROCm:
-
-![ROCm](https://github.com/vladmandic/automatic/assets/39524005/365eeae9-e666-4641-9333-0aa79dd43ddf)
-
+| Olive | ROCm |
+|-------|------|
+|![Olive](https://github.com/vladmandic/automatic/assets/39524005/b451e19d-3bd6-44ea-bead-426e4954e7dc)|![ROCm](https://github.com/vladmandic/automatic/assets/39524005/365eeae9-e666-4641-9333-0aa79dd43ddf)|
 
 ## Pros and Cons
 
 ### Pros
 
-
+- The generation is faster than PyTorch-DirectML.
 
 ### Cons
 
-
+- Optimization is required for every models and image sizes.
+- Some features are unavailable.
 
 ## FAQ
