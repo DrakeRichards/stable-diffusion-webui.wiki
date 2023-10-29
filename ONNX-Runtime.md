@@ -86,7 +86,7 @@ Guide on YouTube:
 | Precision        | fp16                                                       |
 | Token Merging    | Olive(0, not supported) ROCm(0.5)                         |
 
-| Olive | ROCm |
+| Olive with DmlExecutionProvider | ROCm |
 |-------|------|
 |![Olive](https://github.com/vladmandic/automatic/assets/39524005/b451e19d-3bd6-44ea-bead-426e4954e7dc)|![ROCm](https://github.com/vladmandic/automatic/assets/39524005/365eeae9-e666-4641-9333-0aa79dd43ddf)|
 
