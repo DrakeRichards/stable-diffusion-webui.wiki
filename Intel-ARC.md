@@ -22,7 +22,7 @@ Start the WebUI without `--use-ipex` to disable ipexrun.
 
 # Windows Installation
 ## Preparations
-- Install `Intel GPU Driver` properly (**but not 4885 nor 4887**, see https://github.com/intel/intel-extension-for-pytorch/issues/442)
+- Install `Intel GPU Driver` properly (4952 or newer.)
 - Install `git`.
 - **Install `python 3.10`** (Current IPEX wheels are built for python 3.10.)
 - Open CMD in a folder you want to install SD.Next.
