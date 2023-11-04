@@ -12,15 +12,45 @@ Change `Execution backend` to `diffusers` and `Diffusers pipeline` to `ONNX Stab
 
 The performance depends on the execution provider.
 
-## Execution Provider
+## Execution Providers
 
 |                           | ONNX | Olive | GPU | CPU |
 |---------------------------|------|-------|-----|-----|
 | CPUExecutionProvider      | ✅    | ❌     | ❌   | ✅   |
 | DmlExecutionProvider      | ✅    | ✅     | ✅   | ❌   |
 | CUDAExecutionProvider     | ✅    | ❌     | ✅   | ❌   |
-| ROCmExecutionProvider     | ✅    | 🚧     | ✅   | ❌   |
+| ROCMExecutionProvider     | ✅    | 🚧     | ✅   | ❌   |
 | OpenVINOExecutionProvider | ✅    | ❌     | ✅   | ✅   |
+
+### CPUExecutionProvider
+
+Not recommended.
+
+Enabled by default.
+
+### DmlExecutionProvider
+
+Mostly recommended if you want Olive.
+
+You can select DmlExecutionProvider by installing `onnxruntime-directml`.
+
+### CUDAExecutionProvider
+
+Not tested with Olive.
+
+You can select CUDAExecutionProvider by installing `onnxruntime-gpu`.
+
+### ROCMExecutionProvider
+
+Olive for ROCM ep is working in progress.
+
+You can select ROCMExecutionProvider by installing `onnxruntime-training` built with ROCm from [here](https://download.onnxruntime.ai/).
+
+### OpenVINOExecutionProvider
+
+Not tested.
+
+You can select OpenVINOExecutionProvider by installing `openvino` and `onnxruntime-openvino`.
 
 ## FAQ
 
