@@ -88,7 +88,7 @@ Guide on YouTube:
 
 | Olive with DmlExecutionProvider | ROCm |
 |-------|------|
-|![Olive](https://github.com/vladmandic/automatic/assets/39524005/b451e19d-3bd6-44ea-bead-426e4954e7dc)|![ROCm](https://github.com/vladmandic/automatic/assets/39524005/365eeae9-e666-4641-9333-0aa79dd43ddf)|
+|![Olive](https://github.com/vladmandic/automatic/assets/39524005/ba907f5d-baa3-496a-8de7-b08996f2839a)|![ROCm](https://github.com/vladmandic/automatic/assets/39524005/365eeae9-e666-4641-9333-0aa79dd43ddf)|
 
 ## Pros and Cons
 
