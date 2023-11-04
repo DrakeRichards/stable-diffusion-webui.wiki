@@ -14,9 +14,13 @@ The performance depends on the execution provider.
 
 ## Execution Provider
 
-### Supported
-
-
+|                           | ONNX | Olive | GPU | CPU |
+|---------------------------|------|-------|-----|-----|
+| CPUExecutionProvider      | ✅    | ❌     | ❌   | ✅   |
+| DmlExecutionProvider      | ✅    | ✅     | ✅   | ❌   |
+| CUDAExecutionProvider     | ✅    | ❌     | ✅   | ❌   |
+| ROCmExecutionProvider     | ✅    | 🚧     | ✅   | ❌   |
+| OpenVINOExecutionProvider | ✅    | ❌     | ✅   | ✅   |
 
 ## FAQ
 
