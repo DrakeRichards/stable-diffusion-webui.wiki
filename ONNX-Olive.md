@@ -71,7 +71,7 @@ $ git switch olive
 $ git pull
 ```
 
-Go to `System` tab → `Diffusers Settings` and enable .
+Go to `System` tab → `Diffusers Settings` and enable `Optimize ONNX pipeline using Olive before every generation`.
 
 Guide on YouTube:
 <div>
