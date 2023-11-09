@@ -6,7 +6,7 @@ SD.Next includes experimental support for ONNX Runtime.
 
 You should switch branch to `olive`.
 
-Change `Execution backend` to `diffusers` and `Diffusers pipeline` to `ONNX Stable Diffusion` or `ONNX Stable Diffusion with Olive` on `System` tab.
+Change `Execution backend` to `diffusers` and `Diffusers pipeline` to `ONNX Stable Diffusion` on the `System` tab.
 
 ## Performance
 
@@ -60,15 +60,18 @@ You can select OpenVINOExecutionProvider by installing `openvino` and `onnxrunti
 
 Olive is an easy-to-use hardware-aware model optimization tool that composes industry-leading techniques across model compression, optimization, and compilation. (from [pypi](https://pypi.org/project/olive-ai/))
 
-Currently, SDXL is not supported.
-
 **This feature is EXPERIMENTAL. If you run this, your existing installation may be broken. Run it in a new installation or in a new virtual environment.**
 
 ## How to
 
 You should switch branch to `olive`.
 
-Go to `System` tab → `Diffusers Settings` and set `Diffusers pipeline` to `ONNX Stable Diffusion with Olive`.
+```
+$ git switch olive
+$ git pull
+```
+
+Go to `System` tab → `Diffusers Settings` and enable .
 
 Guide on YouTube:
 <div>
@@ -138,9 +141,18 @@ Guide on YouTube:
 
 ## FAQ
 
-### An error occurs at the begin of the generation process.
+### My execution provider does not show up in my settings.
 
 Run this command and try again:
 ```
 (venv) $ pip uninstall onnxruntime onnxruntime-... -y
+```
+
+### An error occurred about `scaled_dot_product_attention`.
+
+Downgrade `torch` to `1.13.1` and prevent auto-upgrading.
+```
+(venv) $ pip uninstall torch torchvision torch-directml
+(venv) $ pip install torch==1.13.1 torchvision==0.14.1 torch-directml==0.1.13.1.dev230413
+(venv) $ ./webui.(bat or sh) --use-directml --skip-requirements --safe
 ```
