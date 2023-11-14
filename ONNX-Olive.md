@@ -52,6 +52,18 @@ Not tested.
 
 You can select OpenVINOExecutionProvider by installing `openvino` and `onnxruntime-openvino`.
 
+## TODO
+
+- [x] ONNX Stable Diffusion
+- [x] ONNX Stable Diffusion Olive optimization
+- [ ] Reduce memory usage on optimization process
+- [ ] ONNX Stable Diffusion XL
+- [ ] ONNX Stable Diffusion XL Olive optimization
+- [ ] Test execution providers.
+- [ ] Test samplers.
+- [ ] Others (LCM?, optimization on GPU?)
+- [ ] Merge into `dev`.
+
 ## FAQ
 
 
