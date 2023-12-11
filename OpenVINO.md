@@ -18,15 +18,17 @@ Using `--device-id` cli argument with the WebUI will use a **GPU** with the spec
 Using `--use-cpu openvino` cli argument with the WebUI will use the **CPU**.    
 
 ## Hetero Device
-`OpenVINO use Hetero Device for single inference with multiple devices`    
- This option will parse every device available for OpenVINO and use `HETERO:Device0,Device1,Device2,(...),CPU` as a single device.    
+`OpenVINO use Hetero Device for single inference with multiple devices` in **Compute Settings**    
+ This Option will parse every device available for OpenVINO and use `HETERO:Device0,Device1,Device2,(...),CPU` as a single device.    
 
-`OpenVINO remove CPU from Hetero Device` option will remove `CPU` from the available devices for OpenVINO.    
-`OpenVINO remove iGPU from Hetero Device` option will remove `GPU.0` from the available devices for OpenVINO.
+`OpenVINO remove CPU from Hetero Device` option in **Compute Settings** will remove `CPU` from the available devices for OpenVINO.    
+`OpenVINO remove iGPU from Hetero Device` option in **Compute Settings** will remove `GPU.0` from the available devices for OpenVINO.
 
 ## Model Caching
 OpenVINO will save compiled models to cache folder so you won't have to compile them again.    
-`OpenVINO disable model caching` option will disable caching.
+`OpenVINO disable model caching` option in **Compute Settings** will disable caching.    
+`Directory for OpenVINO cache` option in **System Paths** will set a new location for saving OpenVINO caches.    
+
 
 
 ## Limitations
