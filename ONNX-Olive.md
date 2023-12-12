@@ -63,7 +63,7 @@ You can select OpenVINOExecutionProvider by installing `openvino` and `onnxrunti
 - [ ] ONNX Stable Diffusion XL Olive optimization
 - [ ] ONNX Stable Diffusion XL Img2Img
 - [ ] ONNX Stable Diffusion XL Turbo
-- [ ] ONNX Stable Diffusion XL Optimization
+- [ ] ONNX Stable Diffusion XL Turbo Olive Optimization
 - [ ] ONNX Stable Diffusion XL Turbo Img2Img
 - [ ] Test execution providers.
 - [ ] Test samplers.
