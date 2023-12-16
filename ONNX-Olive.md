@@ -18,7 +18,7 @@ The performance depends on the execution provider.
 |---------------------------|------|-------|-----|-----|
 | CPUExecutionProvider      | ✅    | ❌     | ❌   | ✅   |
 | DmlExecutionProvider      | ✅    | ✅     | ✅   | ❌   |
-| CUDAExecutionProvider     | ✅    | ❌     | ✅   | ❌   |
+| CUDAExecutionProvider     | ✅    | ✅     | ✅   | ❌   |
 | ROCMExecutionProvider     | ✅    | 🚧     | ✅   | ❌   |
 | OpenVINOExecutionProvider | ✅    | ❌     | ✅   | ✅   |
 
@@ -59,9 +59,10 @@ You can select OpenVINOExecutionProvider by installing `openvino` and `onnxrunti
 - [x] ONNX Stable Diffusion Img2Img
 - [ ] ONNX Stable Diffusion Inpaint
 - [x] Reduce memory usage on optimization process
-- [ ] ONNX Stable Diffusion XL
-- [ ] ONNX Stable Diffusion XL Olive optimization
+- [x] ONNX Stable Diffusion XL
+- [x] ONNX Stable Diffusion XL Olive optimization
 - [ ] ONNX Stable Diffusion XL Img2Img
+- [ ] ONNX Stable Diffusion XL with Refiner
 - [ ] ONNX Stable Diffusion XL Turbo
 - [ ] ONNX Stable Diffusion XL Turbo Olive Optimization
 - [ ] ONNX Stable Diffusion XL Turbo Img2Img
