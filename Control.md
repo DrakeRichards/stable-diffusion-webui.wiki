@@ -1,6 +1,6 @@
 # Control
 
-Control module for SD.Next  
+Native control module for SD.Next for Diffusers backend  
 Can be used for generation Control as well as Image and Text workflows  
 
 ## Install
@@ -16,6 +16,7 @@ For pre-release:
   > cd extensions  
   > git clone <https://github.com/vladmandic/control>  
 - Make sure you enable extra logging as described below  
+- Yes, you need to be in `backend=diffusers`
 - Any issues should be reported on **SD.Next Discord** server in a dedicated channel  
   <https://discord.com/channels/1101998836328697867/1186383781066719322>  
   Do not create GitHub issues for pre-release versions  
