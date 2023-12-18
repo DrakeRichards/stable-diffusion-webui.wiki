@@ -41,6 +41,7 @@ Listed below are all models that are supported out-of-the-box:
   Canny Small XL, Canny Mid XL, Canny XL, Depth Zoe XL, Depth Mid XL
 
 Note: only models compatible with currently loaded base model are listed  
+ControlNets sizes vary from smaller ~500MB ones to 1.45GB per model for main SD15 models and up to 4.9GB for SDXL models
 Additional ControlNet models in safetensors can be downloaded manually and placed into `/models/controlnets`  
 
 ### Adapters
@@ -51,6 +52,7 @@ Additional ControlNet models in safetensors can be downloaded manually and place
   Canny XL, Depth Zoe XL, Depth Midas XL, LineArt XL, OpenPose XL, Sketch XL  
 
 *Note*: Only models compatible with currently loaded base model are listed
+Adapters are ~300MB each
 
 ### Processors
 
@@ -58,6 +60,8 @@ Additional ControlNet models in safetensors can be downloaded manually and place
 - Midas Depth, Zoe Depth, Leres Depth, Leres Depth Boost,  
 - DWPose Tiny, DWPose Medium, DWPose Large,  
 - SegmentAnything Base, SegmentAnything Large, MediaPipe Face, Shuffle  
+
+Processor sizes can vary from none for built-in ones to anywhere between 200MB up to 4.2GB for ZoeDepth-Large
 
 ### Reference
 
