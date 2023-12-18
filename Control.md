@@ -15,7 +15,10 @@ For pre-release:
 - Clone **Control** into `extensions` folder
   > cd extensions  
   > git clone <https://github.com/vladmandic/control>  
-- Make sure you enable extra logging as described below
+- Make sure you enable extra logging as described below  
+- Any issues should be reported on **SD.Next Discord** server in a dedicated channel  
+  <https://discord.com/channels/1101998836328697867/1186383781066719322>  
+  Do not create GitHub issues for pre-release versions  
 
 ## Models
 
@@ -25,7 +28,8 @@ For pre-release:
 - Supports **CiaraRowles TemporalNet**  
 - All built-in models are downloaded upon first use  
   Models are stored in `/models/controlnets`, `/models/adapters`, `/models/processors`
-- Additional ControlNet models in safetensors can be downloaded manually and placed into `/models/controlnets`
+
+Listed below are all models that are supported out-of-the-box:
 
 ### ControlNets
 
@@ -35,7 +39,8 @@ For pre-release:
 - **SDXL**:  
   Canny Small XL, Canny Mid XL, Canny XL, Depth Zoe XL, Depth Mid XL
 
-Note: only models compatible with currently loaded base model are listed
+Note: only models compatible with currently loaded base model are listed  
+Additional ControlNet models in safetensors can be downloaded manually and placed into `/models/controlnets`  
 
 ### Adapters
 
@@ -114,22 +119,23 @@ However, some processors require additional packages to be installed
 
 *Note*: Its recommended to activate `venv` before installing requirements
 
-- **DWPose**: Requires OpenMMLab framework  
+- **DWPose**: Requires [OpenMMLab](https://github.com/open-mmlab) framework  
   `pip install openmim`  
   `mim install mmengine mmcv mmpose mmdet`  
-- **MediaPipe**: Requires MediaPipe framework  
+- **MediaPipe**: Requires [MediaPipe](https://github.com/google/mediapipe) framework  
   `pip install mediapipe`  
 
 ## Limitations / TODO
 
 ### Todo
 
-- Bind restore button
-- Validate all models: ControlNet, T2I-Adapter, Reference
-- Configurable video options and video temp file handling
-- API is missing
-- Some metadata is not included in output images (key metadata is included)
-- Model load can take some time and there is no progress indicator in UI, only in logs
+- Validate all models: ControlNet, T2I-Adapter, Reference  
+- Bind restore button and override controls  
+- Configurable video options and video temp file handling  
+- API is missing  
+- Some metadata is not included in output images (key metadata is included)  
+- Model load can take some time and there is no progress indicator in UI, only in logs  
+  Especially on first access since model needs to be downloaded  
 
 ### Limitations
 
