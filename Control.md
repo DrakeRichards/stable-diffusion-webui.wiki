@@ -1,0 +1,145 @@
+# Control
+
+Control module for SD.Next  
+Can be used for generation Control as well as Image and Text workflows  
+
+## Install
+
+For final release, **Control** will be part of **SD.Next** itself
+
+For pre-release:
+
+- Make sure you're using latest **SD.Next** from **DEV** branch  
+  > git checkout dev  
+  > git pull  
+- Clone **Control** into `extensions` folder
+  > cd extensions  
+  > git clone <https://github.com/vladmandic/control>  
+- Make sure you enable extra logging as described below
+
+## Models
+
+- Supports **SD 1.5** and **SD-XL** models  
+- Supports **lllyasviel ControlNet**  
+- Supports **TencentARC T2I-Adapter**  
+- Supports **CiaraRowles TemporalNet**  
+- All built-in models are downloaded upon first use  
+  Models are stored in `/models/controlnets`, `/models/adapters`, `/models/processors`
+- Additional ControlNet models in safetensors can be downloaded manually and placed into `/models/controlnets`
+
+### ControlNets
+
+- **SD15**:  
+  Canny, Depth, IP2P, LineArt, LineArt Anime, MLDS, NormalBae, OpenPose,  
+  Scribble, Segment, Shuffle, SoftEdge, TemporalNet, HED, Tile  
+- **SDXL**:  
+  Canny Small XL, Canny Mid XL, Canny XL, Depth Zoe XL, Depth Mid XL
+
+Note: only models compatible with currently loaded base model are listed
+
+### Adapters
+
+- **SD15**:  
+  Canny, Depth, Depth Zoe, OpenPose, Sketch  
+- **SDXL**:  
+  Canny XL, Depth Zoe XL, Depth Midas XL, LineArt XL, OpenPose XL, Sketch XL  
+
+*Note*: Only models compatible with currently loaded base model are listed
+
+### Processors
+
+- Canny, HED, MLSD, PidiNet, Normal Bae, LineArt Realistic, LineArt Anime,  
+- Midas Depth, Zoe Depth, Leres Depth, Leres Depth Boost,  
+- DWPose Tiny, DWPose Medium, DWPose Large,  
+- SegmentAnything Base, SegmentAnything Large, MediaPipe Face, Shuffle  
+
+### Reference
+
+Reference mode is its own pipeline, so it cannot have multiple units
+
+## Workflow
+
+### Unit
+
+- Unit is: **input** plus **process** plus **control**
+- Pipeline consists of any number of configured units  
+  If unit is using using control modules, all control modules inside pipeline must be of same type  
+  e.g. **ControlNet**, **T2I-Adapter** or **Reference**
+- Each unit can use primary input or its own override input
+- Each unit can have no process in which case it will run control on input directly  
+  Use when you're using predefined input templates
+- Unit can have no control in which case it will run process only
+- Any combination of input, process and control is possible  
+  For example, two enabled units with process only will produce compound processed image but without control
+
+### Workflows
+
+- If no input is provided then pipeline will run in **txt2img** mode  
+  Can be freely used instead of standard `txt2img`
+- If none of units have control or adapter, pipeline will run in **img2img** mode using input image  
+  Can be freely used instead of standard `img2img`
+- If you have processor enabled, but no controlnet or adapter loaded, pipeline will run in **img2img** mode using processed input
+- If you have multiple processors enabled, but no controlnet or adapter loaded, **img2img** will run on blended processed image  
+- Output resolution is by default set to input resolution, use resize settings to force any resolution  
+- Resize operation can run before (on input image) or after processing (on output image)  
+
+### Inputs & Outputs
+
+- Image -> Image
+- Batch: list of images -> Gallery
+- Folder: folder with images -> Gallery
+- Video -> Video (experimental)
+
+*Note*: Input/Output/Preview panels can be minimized by clicking on them
+
+## Logging  
+
+To enable extra logging for troubleshooting purposes,  
+set environment variables before running **SD.Next**
+
+- Linux:
+  > export SD_CONTROL_DEBUG=true  
+  > export SD_PROCESS_DEBUG=true  
+  > ./webui.sh --debug  
+
+- Windows:
+  > set SD_CONTROL_DEBUG=true  
+  > set SD_PROCESS_DEBUG=true  
+  > webui.bat --debug  
+
+## Requirements
+
+**Control** itself does not have any additional requirements and any used models are downloaded automatically  
+However, some processors require additional packages to be installed  
+
+*Note*: Its recommended to activate `venv` before installing requirements
+
+- **DWPose**: Requires OpenMMLab framework  
+  `pip install openmim`  
+  `mim install mmengine mmcv mmpose mmdet`  
+- **MediaPipe**: Requires MediaPipe framework  
+  `pip install mediapipe`  
+
+## Limitations / TODO
+
+### Todo
+
+- Bind restore button
+- Validate all models: ControlNet, T2I-Adapter, Reference
+- Configurable video options and video temp file handling
+- API is missing
+- Some metadata is not included in output images (key metadata is included)
+- Model load can take some time and there is no progress indicator in UI, only in logs
+
+### Limitations
+
+- ControlNet `konhya-ss lllite` is not supported
+
+## Future
+
+- Metrabs model for pose
+- Pose editor
+- CivitAI models: <https://civitai.com/search/models?sortBy=models_v2&query=controlnet>
+- Edge process and model: <https://civitai.com/models/149740/controlnet-mysee-edge-drawing-parameter-free-easy-and-hassle-free-canny-alternative>
+- Multi-frame rendering <https://xanthius.itch.io/multi-frame-rendering-for-stablediffusion>
+- Deflickering and deghosting <https://github.com/AbyszOne/Abysz-LAB-Ext>
