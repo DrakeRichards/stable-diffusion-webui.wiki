@@ -15,6 +15,9 @@ For pre-release:
 - Clone **Control** into `extensions` folder
   > cd extensions  
   > git clone <https://github.com/vladmandic/control>  
+- Make sure you're running latest version of **Control**  
+  > cd extensions/control  
+  > git pull
 - Make sure you enable extra logging as described below  
 - Yes, you need to be in `backend=diffusers`
 - Any issues should be reported on **SD.Next Discord** server in a dedicated channel  
