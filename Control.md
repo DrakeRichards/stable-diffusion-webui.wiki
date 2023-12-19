@@ -26,6 +26,11 @@ For final release, **Control** will be part of **SD.Next** itself
   <https://discord.com/channels/1101998836328697867/1186383781066719322>  
   Do not create **GitHub** issues for pre-release versions  
 - Note: **ControlNet-XS** support requires `diffusers` **0.25.dev** from latest main branch  
+  > venv\Scripts\activate *(on Windows)*  
+  > source venv/bin/activate *(on Linux)*  
+  > pip uninstall diffusers  
+  > pip install git+https://github.com/huggingface/diffusers  
+  > exit  
 
 ## Supported Control Models
 
