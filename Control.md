@@ -162,16 +162,12 @@ However, some processors require additional packages to be installed
 - Model load can take some time and there is no progress indicator in UI, only in logs  
   Especially on first access since model needs to be downloaded  
 
-### Limitations
-
-- ControlNet `konhya-ss lllite` is not supported
-
 ## Future
 
-- Metrabs model for pose
+- Metrabs model as openpose preprocessor
 - Pose editor
+- Support for `konhya-ss lllite` controlnets
 - Use DPT for depth and segmentation: <https://huggingface.co/Intel/dpt-hybrid-midas> <https://huggingface.co/docs/transformers/main/en/model_doc/dpt>
-- CivitAI models: <https://civitai.com/search/models?sortBy=models_v2&query=controlnet>
 - Edge process and model: <https://civitai.com/models/149740/controlnet-mysee-edge-drawing-parameter-free-easy-and-hassle-free-canny-alternative>
 - Multi-frame rendering <https://xanthius.itch.io/multi-frame-rendering-for-stablediffusion>
-- Deflickering and deghosting <https://github.com/AbyszOne/Abysz-LAB-Ext>
+- Deflickering and deghosting
