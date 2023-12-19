@@ -5,9 +5,11 @@ Can be used for generation Control as well as Image and Text workflows
 
 ## Install
 
+### Final release
+
 For final release, **Control** will be part of **SD.Next** itself
 
-For pre-release:
+### Pre-release
 
 - Make sure you're using latest **SD.Next** from **DEV** branch  
   > git checkout dev  
@@ -22,20 +24,25 @@ For pre-release:
 - Yes, you need to be in `backend=diffusers`
 - Any issues should be reported on **SD.Next Discord** server in a dedicated channel  
   <https://discord.com/channels/1101998836328697867/1186383781066719322>  
-  Do not create GitHub issues for pre-release versions  
+  Do not create **GitHub** issues for pre-release versions  
+- Note: **ControlNet-XS** support requires `diffusers` **0.25.dev** from latest main branch  
 
-## Models
+## Supported Control Models
 
-- Supports **SD 1.5** and **SD-XL** models  
-- Supports **lllyasviel ControlNet**  
-- Supports **TencentARC T2I-Adapter**  
-- Supports **CiaraRowles TemporalNet**  
-- All built-in models are downloaded upon first use  
-  Models are stored in `/models/controlnets`, `/models/adapters`, `/models/processors`
+- [lllyasviel ControlNet](https://github.com/lllyasviel/ControlNet) for **SD 1.5** and **SD-XL** models  
+  Includes ControlNets as well as Reference-only mode and any compatible 3rd party models  
+  Original ControlNets for SD15 are 1.4GB each and for SDXL its at massive 4.9GB  
+- [VisLearn ControlNet XS](https://vislearn.github.io/ControlNet-XS/) for **SD 1.5** and **SD-XL** models  
+  Lightweight ControlNet models for SDXL at 165MB only with near-identical results  
+- [TencentARC T2I-Adapter](https://github.com/TencentARC/T2I-Adapter) for **SD 1.5** and **SD-XL** models  
+  Adapters provide similar functionality at much lower resource cost at only 300MB each  
+- [CiaraRowles TemporalNet](https://huggingface.co/CiaraRowles/TemporalNet) for **SD 1.5** models  
+
+All built-in models are downloaded upon first use and stored stored in `/models/controlnets`, `/models/adapters`, `/models/processors`
 
 Listed below are all models that are supported out-of-the-box:
 
-### ControlNets
+### ControlNet
 
 - **SD15**:  
   Canny, Depth, IP2P, LineArt, LineArt Anime, MLDS, NormalBae, OpenPose,  
@@ -44,10 +51,14 @@ Listed below are all models that are supported out-of-the-box:
   Canny Small XL, Canny Mid XL, Canny XL, Depth Zoe XL, Depth Mid XL
 
 Note: only models compatible with currently loaded base model are listed  
-ControlNets sizes vary from smaller ~500MB ones to 1.45GB per model for main SD15 models and up to 4.9GB for SDXL models
 Additional ControlNet models in safetensors can be downloaded manually and placed into `/models/controlnets`  
 
-### Adapters
+## ControlNet XS
+
+- **SDXL**:  
+  Canny, Depth  
+
+### T2I-Adapter
 
 - **SD15**:  
   Canny, Depth, Depth Zoe, OpenPose, Sketch  
@@ -55,46 +66,21 @@ Additional ControlNet models in safetensors can be downloaded manually and place
   Canny XL, Depth Zoe XL, Depth Midas XL, LineArt XL, OpenPose XL, Sketch XL  
 
 *Note*: Only models compatible with currently loaded base model are listed
-Adapters are ~300MB each
 
 ### Processors
 
 - Canny, HED, MLSD, PidiNet, Normal Bae, LineArt Realistic, LineArt Anime,  
-- Midas Depth, Zoe Depth, Leres Depth, Leres Depth Boost,  
+- Midas Depth Hybrid, Zoe Depth, Leres Depth, Leres Depth Boost,  
 - DWPose Tiny, DWPose Medium, DWPose Large,  
 - SegmentAnything Base, SegmentAnything Large, MediaPipe Face, Shuffle  
 
-Processor sizes can vary from none for built-in ones to anywhere between 200MB up to 4.2GB for ZoeDepth-Large
+*Note*: Processor sizes can vary from none for built-in ones to anywhere between 200MB up to 4.2GB for ZoeDepth-Large
 
 ### Reference
 
-Reference mode is its own pipeline, so it cannot have multiple units
+Reference mode is its own pipeline, so it cannot have multiple units or processors  
 
-## Workflow
-
-### Unit
-
-- Unit is: **input** plus **process** plus **control**
-- Pipeline consists of any number of configured units  
-  If unit is using using control modules, all control modules inside pipeline must be of same type  
-  e.g. **ControlNet**, **T2I-Adapter** or **Reference**
-- Each unit can use primary input or its own override input
-- Each unit can have no process in which case it will run control on input directly  
-  Use when you're using predefined input templates
-- Unit can have no control in which case it will run process only
-- Any combination of input, process and control is possible  
-  For example, two enabled units with process only will produce compound processed image but without control
-
-### Workflows
-
-- If no input is provided then pipeline will run in **txt2img** mode  
-  Can be freely used instead of standard `txt2img`
-- If none of units have control or adapter, pipeline will run in **img2img** mode using input image  
-  Can be freely used instead of standard `img2img`
-- If you have processor enabled, but no controlnet or adapter loaded, pipeline will run in **img2img** mode using processed input
-- If you have multiple processors enabled, but no controlnet or adapter loaded, **img2img** will run on blended processed image  
-- Output resolution is by default set to input resolution, use resize settings to force any resolution  
-- Resize operation can run before (on input image) or after processing (on output image)  
+## Workflows
 
 ### Inputs & Outputs
 
@@ -106,6 +92,36 @@ Reference mode is its own pipeline, so it cannot have multiple units
 *Notes*:
 - Input/Output/Preview panels can be minimized by clicking on them  
 - For video output, make sure to set video options  
+
+### Unit
+
+- Unit is: **input** plus **process** plus **control**
+- Pipeline consists of any number of configured units  
+  If unit is using using control modules, all control modules inside pipeline must be of same type  
+  e.g. **ControlNet**, **ControlNet-XS**, **T2I-Adapter** or **Reference**
+- Each unit can use primary input or its own override input  
+- Each unit can have no processor in which case it will run control on input directly  
+  Use when you're using predefined input templates  
+- Unit can have no control in which case it will run processor only  
+- Any combination of input, processor and control is possible  
+  For example, two enabled units with process only will produce compound processed image but without control  
+
+### What-if?
+
+- If no input is provided then pipeline will run in **txt2img** mode  
+  Can be freely used instead of standard `txt2img`  
+- If none of units have control or adapter, pipeline will run in **img2img** mode using input image  
+  Can be freely used instead of standard `img2img`  
+- If you have processor enabled, but no controlnet or adapter loaded,  
+  pipeline will run in **img2img** mode using processed input
+- If you have multiple processors enabled, but no controlnet or adapter loaded,  
+  pipeline will run in **img2img** mode on *blended* processed image  
+- Output resolution is by default set to input resolution,  
+  Use resize settings to force any resolution  
+- Resize operation can run before (on input image) or after processing (on output image)  
+- Using video input will run pipeline on each frame unless **skip frames** is set  
+  Video output is standard list of images (gallery) and can be optionally encoded into a video file  
+  Video file can be interpolated using **RIFE** for smoother playback  
 
 ## Logging  
 
@@ -152,7 +168,6 @@ However, some processors require additional packages to be installed
 
 ## Future
 
-- ControlNet-XS: <https://huggingface.co/CVL-Heidelberg/ControlNet-XS> <https://github.com/huggingface/diffusers/blob/main/src/diffusers/models/controlnetxs.py>
 - Metrabs model for pose
 - Pose editor
 - CivitAI models: <https://civitai.com/search/models?sortBy=models_v2&query=controlnet>
