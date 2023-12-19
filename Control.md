@@ -99,11 +99,13 @@ Reference mode is its own pipeline, so it cannot have multiple units
 ### Inputs & Outputs
 
 - Image -> Image
-- Batch: list of images -> Gallery
-- Folder: folder with images -> Gallery
-- Video -> Video (experimental)
+- Batch: list of images -> Gallery and/or Video
+- Folder: folder with images -> Gallery and/or Video
+- Video -> Gallery and/or Video
 
-*Note*: Input/Output/Preview panels can be minimized by clicking on them
+*Notes*:
+- Input/Output/Preview panels can be minimized by clicking on them  
+- For video output, make sure to set video options  
 
 ## Logging  
 
