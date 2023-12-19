@@ -139,7 +139,6 @@ However, some processors require additional packages to be installed
 
 - Validate all models: ControlNet, T2I-Adapter, Reference  
 - Bind restore button and override controls  
-- Configurable video options and video temp file handling  
 - API is missing  
 - Some metadata is not included in output images (key metadata is included)  
 - Model load can take some time and there is no progress indicator in UI, only in logs  
@@ -151,6 +150,7 @@ However, some processors require additional packages to be installed
 
 ## Future
 
+- ControlNet-XS: <https://huggingface.co/CVL-Heidelberg/ControlNet-XS> <https://github.com/huggingface/diffusers/blob/main/src/diffusers/models/controlnetxs.py>
 - Metrabs model for pose
 - Pose editor
 - CivitAI models: <https://civitai.com/search/models?sortBy=models_v2&query=controlnet>
