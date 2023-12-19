@@ -170,6 +170,7 @@ However, some processors require additional packages to be installed
 
 - Metrabs model for pose
 - Pose editor
+- Use DPT for depth and segmentation: <https://huggingface.co/Intel/dpt-hybrid-midas> <https://huggingface.co/docs/transformers/main/en/model_doc/dpt>
 - CivitAI models: <https://civitai.com/search/models?sortBy=models_v2&query=controlnet>
 - Edge process and model: <https://civitai.com/models/149740/controlnet-mysee-edge-drawing-parameter-free-easy-and-hassle-free-canny-alternative>
 - Multi-frame rendering <https://xanthius.itch.io/multi-frame-rendering-for-stablediffusion>
