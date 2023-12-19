@@ -31,6 +31,9 @@ For final release, **Control** will be part of **SD.Next** itself
   > pip uninstall diffusers  
   > pip install git+https://github.com/huggingface/diffusers  
   > exit  
+  
+  After changing `diffusers` version, you need to start SD.Next using `webui --experimental` flag  
+  or it would automatically install latest known supported version  
 
 ## Supported Control Models
 
