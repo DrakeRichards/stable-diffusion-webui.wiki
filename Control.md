@@ -7,25 +7,22 @@ Can be used for generation Control as well as Image and Text workflows
 
 ### Final release
 
-For final release, **Control** will be part of **SD.Next** itself
+For final release no extra steps will be required
 
 ### Pre-release
 
 - Make sure you're using latest **SD.Next** from **DEV** branch  
+  > webui --upgrade
   > git checkout dev  
-  > git pull  
-- Clone **Control** into `extensions` folder
-  > cd extensions  
-  > git clone <https://github.com/vladmandic/control>  
-- Make sure you're running latest version of **Control**  
-  > cd extensions/control  
-  > git pull
 - Make sure you enable extra logging as described below  
 - Yes, you need to be in `backend=diffusers`
 - Any issues should be reported on **SD.Next Discord** server in a dedicated channel  
   <https://discord.com/channels/1101998836328697867/1186383781066719322>  
   Do not create **GitHub** issues for pre-release versions  
-- Note: **ControlNet-XS** support requires `diffusers` **0.25.dev** from latest main branch  
+
+### Additional steps
+
+- **ControlNet-XS** support requires `diffusers` **0.25.dev** from latest main branch  
   > venv\Scripts\activate *(on Windows)*  
   > source venv/bin/activate *(on Linux)*  
   > pip uninstall diffusers  
@@ -34,6 +31,12 @@ For final release, **Control** will be part of **SD.Next** itself
   
   After changing `diffusers` version, you need to start SD.Next using `webui --experimental` flag  
   or it would automatically install latest known supported version  
+
+- **DWPose**: Requires [OpenMMLab](https://github.com/open-mmlab) framework  
+  `pip install openmim`  
+  `mim install mmengine mmcv mmpose mmdet`  
+- **MediaPipe**: Requires [MediaPipe](https://github.com/google/mediapipe) framework  
+  `pip install mediapipe`  
 
 ## Supported Control Models
 
@@ -77,10 +80,11 @@ Additional ControlNet models in safetensors can be downloaded manually and place
 
 ### Processors
 
-- Canny, HED, MLSD, PidiNet, Normal Bae, LineArt Realistic, LineArt Anime,  
-- Midas Depth Hybrid, Zoe Depth, Leres Depth, Leres Depth Boost,  
-- DWPose Tiny, DWPose Medium, DWPose Large,  
-- SegmentAnything Base, SegmentAnything Large, MediaPipe Face, Shuffle  
+- **Pose style**: OpenPose, DWPose, MediaPipe Face
+- **Outline style**: Canny, Edge, LineArt Realistic, LineArt Anime, HED, PidiNet
+- **Depth style**: Midas Depth Hybrid, Zoe Depth, Leres Depth, Normal Bae
+- **Segmentation style**: SegmentAnything
+- **Other**: MLSD, Shuffle
 
 *Note*: Processor sizes can vary from none for built-in ones to anywhere between 200MB up to 4.2GB for ZoeDepth-Large
 
@@ -172,10 +176,9 @@ However, some processors require additional packages to be installed
 
 ## Future
 
-- Metrabs model as openpose preprocessor
 - Pose editor
 - Support for `konhya-ss lllite` controlnets
+- Metrabs model as openpose preprocessor
 - Use DPT for depth and segmentation: <https://huggingface.co/Intel/dpt-hybrid-midas> <https://huggingface.co/docs/transformers/main/en/model_doc/dpt>
-- Edge process and model: <https://civitai.com/models/149740/controlnet-mysee-edge-drawing-parameter-free-easy-and-hassle-free-canny-alternative>
 - Multi-frame rendering <https://xanthius.itch.io/multi-frame-rendering-for-stablediffusion>
 - Deflickering and deghosting

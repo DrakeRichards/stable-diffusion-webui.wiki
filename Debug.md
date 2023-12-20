@@ -19,13 +19,18 @@ Some debug information would be too much for regular use, so it can be enabled b
 - `SD_HDR_DEBUG`: print HDR processing information
 - `SD_PROMPT_DEBUG`: print all prompt parsing and encoding information
 - `SD_EN_DEBUG`: report all extra networks operations as they happen
+- `SD_SAMPLER_DEBUG`: report all possible sampler settings for selected sampler
+- `SD_CONTROL_DEBUG`: report all debug information related to control module
 
-Example:
+Example *Windows*:
   > set SD_PROCESS_DEBUG=true  
   > webui.bat --debug  
 
+Example *Linux*:
   > export SD_PROCESS_DEBUG=true  
   > webui.sh --debug  
+
+Additional information enabled via env variables will show in log with level `TRACE`
 
 ## Profiling
 
