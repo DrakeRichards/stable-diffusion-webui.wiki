@@ -23,14 +23,15 @@ Nvidia Graphics Card Note:
     - When asked to download the default model, you can safely choose "N" to skip the download.
 
 2. Initial Setup:
-    - Once the web interface starts running adjust these settings in the Settings tab:
-    - If you already have models, LoRAs, Embeddings, LyCORIS, etc. set your `System Paths` now, especially if you started with --models-dir, you  
+    - Once the web interface starts running adjust these settings in the `System` tab:
+    - If you already have models, LoRAs, Embeddings, LyCORIS, etc. set your paths in the `System Paths` page now, especially if you started with `--models-dir`, you  
       won't need to use it afterwards.  
-      Pay special attention to the Diffusers entry as that is where diffusers models will download to if you use the Huggingface downloader.
-    - If you intend to use the Diffusers backend and/or SDXL, go to Setup/User Interface and select `sd_model_refiner`, `diffusers_pipeline`,  
-      and `sd_backend` to the Quicksettings, this will make controlling SDXL much easier.
-    - Optionally, we have just added a new theme, `Amethyst-Nightfall`, (It's purple!) you can select that at the top in UI theme.
-    - Apply the settings, which will also apply some defaults from built-in extensions, then hit Restart Server.
+      Pay special attention to the `Folder with Hugggingface models` entry as that is where diffusers models will download to if you use the Huggingface downloader.
+    - If you intend to use the Diffusers backend and/or SDXL, go to the `User Interface` page and add `sd_model_refiner`, `diffusers_pipeline`,  
+      and `sd_backend` to the `Quicksettings list` setting. This will make controlling SDXL much easier.
+    - Optionally, we have just added a new theme, `Amethyst-Nightfall`, (It's purple!) you can select that at the top of the `User Interface page` in the `UI theme` setting.
+    - Click `Apply settings`. This will also apply some defaults from built-in extensions.
+    - Click `Restart Server`.
 
 ## Installing SDXL
 
