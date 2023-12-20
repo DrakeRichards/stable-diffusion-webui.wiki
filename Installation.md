@@ -10,6 +10,7 @@
 - If needed (highly recommended), roll back to the last 531 version by downloading it from these links:  
   - [Download Desktop nVidia GeForce Driver 531.79](https://www.nvidia.com/download/driverResults.aspx/204771/en-us/)  
   - [Download Notebook nVidia GeForce Driver 531.79](https://www.nvidia.com/download/driverResults.aspx/204772/en-us/)
+- Alternatively, you can follow [Nvidia's instructions to disable System Memory Fallback for Stable Diffusion](https://nvidia.custhelp.com/app/answers/detail/a_id/5490).
 
 ## General Installation
 
