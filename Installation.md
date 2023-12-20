@@ -44,14 +44,13 @@
 1. If you changed any settings in the previous step, click `Apply settings` to save those settings to your config file. This will also apply some defaults from built-in extensions.
 1. Click `Restart Server` to re-launch the SD.Next server with the updated settings.
 
-## Installing SDXL
+## Post-Install
 
-To use SDXL with SD.Next, all you need to do is download these two files into your models folder.
+After installing and setting up SD.Next, you may find these pages useful:
 
-- [SD-XL Base](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/sd_xl_base_1.0.safetensors)
-- [SD-XL Refiner](https://huggingface.co/stabilityai/stable-diffusion-xl-refiner-1.0/blob/main/sd_xl_refiner_1.0.safetensors)
-
-[More detailed instructions for installation and use here.](https://github.com/vladmandic/automatic/wiki/SD-XL)
+- [Prompt Tips](./Prompt-Tips.md)
+- [Setup for SDXL](./SD-XL.md)
+- [Troubleshooting](./Troubleshooting.md)
 
 ## Install Python and Git
 
