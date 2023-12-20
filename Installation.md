@@ -13,10 +13,10 @@ Nvidia Graphics Card Note:
 
     - Clone the repository by running `git clone https://github.com/vladmandic/automatic <optional directory name>` in your desired location.
     - Navigate into the cloned directory.
+    - Run `webui.bat --debug` (Windows) or `webui.sh --debug` (Linux/Mac) to start the web interface.
     - DirectML/AMD owners on Windows should additionally start with `--use-directml`
     - ROCm/Linux users can optionally start with `--use-rocm` if your setup is not autodetected.
     - Intel OneAPI XPU users should start with `--use-ipex`
-    - Run `webui.bat --debug` (Windows) or `webui.sh --debug` (Linux/Mac) to start the web interface.
     - For the initial setup and future tech support, it is advisable to include the `--debug` option. This will provide  
       more detailed information, which can be helpful until the Diffusers backend becomes fully feature complete from  
       HF (Huggingface) and any potential compatibility issues are resolved.
